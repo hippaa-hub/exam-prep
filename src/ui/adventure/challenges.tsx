@@ -266,6 +266,8 @@ function TapView({ ch, parts, onResult }: Props<TapChallenge>) {
   const [mark, setMark] = useState<Record<string, 'right' | 'wrong'>>({});
   const tap = (k: string) => {
     if (Object.keys(mark).length > 0) return;
+    // The nucleolus sits in the middle of the nucleus: a tap there, when the nucleus is asked for, is a tap on the nucleus.
+    if (k === 'nucleolus' && ch.answer === 'nucleus') k = 'nucleus';
     const ok = k === ch.answer;
     setMark({ [k]: ok ? 'right' : 'wrong' });
     const info = parts[k];

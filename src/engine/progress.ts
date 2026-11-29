@@ -78,6 +78,8 @@ export function applyAnswer(
     }
   } else if (outcome === 'almost') {
     // Nearly there: one step back, and it stays off the mistakes list.
+    // A step already earned today stays: "almost" straight after a right answer does not undo that answer.
+    if (p.correctDays.includes(today)) return next;
     const earlier = p.correctDays.filter((d) => d !== today);
     const keep = Math.min(Math.max(0, p.level - 1), earlier.length);
     next.correctDays = earlier.slice(earlier.length - keep);

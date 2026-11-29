@@ -66,6 +66,10 @@ interface Props {
   onExtra?: () => void;
   /** Opens the extra practice page. Left out (a daily-journey pack), there is no extra practice at all. */
   onPractise?: () => void;
+  /** A daily-journey pack: what today can really reach (only the things in today's tasks or met before). */
+  reach?: { percent: number; left: number };
+  /** The optional bonus round: how many things can still earn a step today. Left out, no bonus round. */
+  bonus?: { left: number; start: () => void };
   /** The word under the ring's percentage ("ready", or "learned"). */
   ringWord?: string;
   onGuide: () => void;
@@ -122,12 +126,12 @@ function lolaSays(plan: TodayPlan, tasks: Task[], finished: boolean, name: strin
 
 export function Home({
   pack, plan, progress, points, today, when, ring, name, tasks, finished, daysDone, tomorrow, showGuideHint, preview = false, glossaryWords = 0, glossaryDone = false, onGlossary,
-  badges = [], badgesSeen, onBadgesSeen, muted = false, onMute, onDayDone, onTask, ahead, catchUp, onToolkit, onExtra, onPractise, onGuide, onParent, ringWord,
+  badges = [], badgesSeen, onBadgesSeen, muted = false, onMute, onDayDone, onTask, ahead, catchUp, onToolkit, onExtra, onPractise, onGuide, onParent, ringWord, reach, bonus,
 }: Props) {
   const ready = ring;
   const cd = countdown(plan.daysToGo);
-  const ceiling = ringValue(packCeilingToday(pack, progress, when), false);
-  const leftToday = dueCount(itemsOf(pack), progress, when);
+  const ceiling = ringValue(reach?.percent ?? packCeilingToday(pack, progress, when), false);
+  const leftToday = reach?.left ?? dueCount(itemsOf(pack), progress, when);
   const notFull = notFullCount(itemsOf(pack), progress);
   // Keeping up with the countdown: a day is only "behind" when its topics had to be moved onto today.
   const onTrack = plan.catchUp.length === 0;
@@ -281,6 +285,13 @@ export function Home({
               <button type="button" className="btn ghost extra" onClick={onExtra}>
                 One more round
                 <small>{notFull} {notFull === 1 ? 'thing is' : 'things are'} not full yet</small>
+              </button>
+            )}
+            {/* Optional: a miss in today's tasks can be won back, for as long as something has no right answer today. */}
+            {bonus && bonus.left > 0 && !isSprint(plan) && (
+              <button type="button" className="btn ghost extra" onClick={bonus.start}>
+                Bonus round: earn more today
+                <small>Optional · {bonus.left} {bonus.left === 1 ? 'thing' : 'things'} can still earn a step today</small>
               </button>
             )}
             {/* Part 2 is optional: the test covers the slides, and the tasks above cover those. */}

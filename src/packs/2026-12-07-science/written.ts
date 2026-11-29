@@ -59,7 +59,7 @@ export const written: Record<string, ShortItem[]> = {
       idea('Light source and diaphragm control how bright the light is', 'light', 'diaphragm', 'bright'),
     ], 'A compound light microscope has an ocular lens (eyepiece). It magnifies the image, usually 10×. The revolving nosepiece holds the objective lenses (4×, 10×, 40×). They give the main magnification. The stage and stage clips hold the slide. The coarse knob focuses fast and the fine knob focuses with precision. The light source and diaphragm control the brightness of the light.', 3),
     short('w-magnification', 'c2-magnification', 'Describe how to work out the total magnification of a microscope. Use an example.', [
-      idea('Multiply the two magnifications', 'multipl', 'times', '×', ' x '),
+      idea('Multiply the two magnifications', 'multipl', 'times', 'x'),
       idea('The eyepiece (ocular lens)', 'eyepiece', 'ocular'),
       idea('The objective lens', 'objective'),
       idea('An example, such as 10 × 40 = 400×', '400', '100', '40'),

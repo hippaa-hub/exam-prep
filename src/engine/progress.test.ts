@@ -66,6 +66,13 @@ describe('item levels', () => {
     expect(p.fix).toBe(0);
   });
 
+  it('"almost" does not undo a step earned earlier the same day', () => {
+    let p = applyAnswer(undefined, 'right', '2026-11-14');
+    p = applyAnswer(p, 'almost', '2026-11-14');
+    expect(p.level).toBe(1);
+    expect(p.fix).toBeUndefined();
+  });
+
   it('"almost" on a flashcard steps back one level without counting as a mistake', () => {
     let p = applyAnswer(undefined, 'right', '2026-11-14');
     p = applyAnswer(p, 'right', '2026-11-15');

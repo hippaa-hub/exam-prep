@@ -58,7 +58,10 @@ function matchWord(typed: string, target: string): Match {
 /** A signal may be a phrase ("free elections"): every word of it must be somewhere in the answer. */
 function findSignal(tokens: string[], signal: string): { ok: boolean; slips: SpellingNote[] } {
   const slips: SpellingNote[] = [];
-  for (const target of wordsOf(signal)) {
+  const targets = wordsOf(signal);
+  // A signal with no letters or digits (a lone "×") can never be found: it must not count as found.
+  if (targets.length === 0) return { ok: false, slips };
+  for (const target of targets) {
     let best: Match = null;
     let typed = '';
     for (const t of tokens) {

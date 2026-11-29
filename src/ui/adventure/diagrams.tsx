@@ -12,8 +12,9 @@ type Hot = { cx: number; cy: number; rx: number; ry: number };
 /** Where the number marker for each part sits (beside the part, so the part stays visible). */
 export const SPOTS: Record<Diagram, Record<string, Spot>> = {
   'animal-cell': {
-    membrane: { x: 22, y: 112 }, cytoplasm: { x: 112, y: 176 }, nucleus: { x: 208, y: 76 }, nucleolus: { x: 164, y: 128 },
-    mitochondria: { x: 56, y: 58 }, ribosomes: { x: 252, y: 50 },
+    // Each marker touches its own part and no other: not on the membrane line, not on a ribosome.
+    membrane: { x: 22, y: 112 }, cytoplasm: { x: 150, y: 180 }, nucleus: { x: 126, y: 142 }, nucleolus: { x: 164, y: 128 },
+    mitochondria: { x: 120, y: 54 }, ribosomes: { x: 252, y: 50 },
   },
   'plant-cell': {
     wall: { x: 160, y: 9 }, membrane: { x: 22, y: 150 }, cytoplasm: { x: 226, y: 128 }, vacuole: { x: 128, y: 104 },
@@ -21,22 +22,26 @@ export const SPOTS: Record<Diagram, Record<string, Spot>> = {
     ribosomes: { x: 104, y: 190 },
   },
   microscope: {
-    eyepiece: { x: 304, y: 56 }, nosepiece: { x: 40, y: 228 }, objectives: { x: 212, y: 330 }, stage: { x: 34, y: 446 },
-    clips: { x: 262, y: 352 }, coarse: { x: 398, y: 404 }, fine: { x: 336, y: 566 }, light: { x: 206, y: 560 },
+    // Each marker touches its own part: the nearest part to a marker is always the one it names.
+    eyepiece: { x: 288, y: 60 }, nosepiece: { x: 56, y: 246 }, objectives: { x: 28, y: 318 }, stage: { x: 26, y: 420 },
+    clips: { x: 262, y: 352 }, coarse: { x: 374, y: 426 }, fine: { x: 322, y: 556 }, light: { x: 48, y: 540 },
   },
 };
 
 /** The area of each part: for tapping, and for the green or orange ring after a tap. */
-const HOT: Record<Diagram, Record<string, Hot>> = {
+const HOT: Record<Diagram, Record<string, Hot | Hot[]>> = {
   'animal-cell': {
     membrane: { cx: 160, cy: 110, rx: 138, ry: 94 }, cytoplasm: { cx: 160, cy: 110, rx: 120, ry: 78 },
     nucleus: { cx: 166, cy: 108, rx: 40, ry: 40 }, nucleolus: { cx: 158, cy: 102, rx: 13, ry: 13 },
-    mitochondria: { cx: 84, cy: 72, rx: 30, ry: 22 }, ribosomes: { cx: 236, cy: 70, rx: 26, ry: 22 },
+    // Two mitochondria are drawn: a tap on either is ringed.
+    mitochondria: [{ cx: 85, cy: 73, rx: 30, ry: 22 }, { cx: 243, cy: 159, rx: 30, ry: 22 }], ribosomes: { cx: 236, cy: 70, rx: 26, ry: 22 },
   },
   'plant-cell': {
     wall: { cx: 160, cy: 110, rx: 156, ry: 106 }, membrane: { cx: 160, cy: 110, rx: 144, ry: 94 }, cytoplasm: { cx: 160, cy: 110, rx: 130, ry: 80 },
     vacuole: { cx: 128, cy: 102, rx: 78, ry: 56 }, nucleus: { cx: 258, cy: 160, rx: 28, ry: 28 }, nucleolus: { cx: 254, cy: 156, rx: 9, ry: 9 },
-    chloroplasts: { cx: 46, cy: 44, rx: 22, ry: 16 }, mitochondria: { cx: 238, cy: 58, rx: 22, ry: 15 }, ribosomes: { cx: 106, cy: 176, rx: 20, ry: 14 },
+    // Six chloroplasts are drawn: all of them are ringed.
+    chloroplasts: [[28, 30], [266, 22], [22, 160], [146, 172], [268, 96], [140, 20]].map(([x, y]) => ({ cx: x + 18, cy: y + 14, rx: 20, ry: 18 })),
+    mitochondria: { cx: 238, cy: 58, rx: 22, ry: 15 }, ribosomes: { cx: 106, cy: 176, rx: 20, ry: 14 },
   },
   microscope: {
     eyepiece: { cx: 236, cy: 72, rx: 42, ry: 52 }, nosepiece: { cx: 134, cy: 254, rx: 64, ry: 22 }, objectives: { cx: 122, cy: 316, rx: 76, ry: 38 },
@@ -44,6 +49,8 @@ const HOT: Record<Diagram, Record<string, Hot>> = {
     fine: { cx: 284, cy: 532, rx: 28, ry: 28 }, light: { cx: 124, cy: 530, rx: 56, ry: 26 },
   },
 };
+
+const hots = (diagram: Diagram, k: string): Hot[] => { const h = HOT[diagram][k]; return !h ? [] : Array.isArray(h) ? h : [h]; };
 
 export const VIEWBOX: Record<Diagram, string> = { 'animal-cell': '0 0 320 220', 'plant-cell': '0 0 320 220', microscope: '0 0 424 700' };
 
@@ -82,8 +89,7 @@ export function DiagramView({ diagram, show, onTap, markers, mark, dropName, lab
       <Defs />
       {drawing}
       {mark && Object.entries(mark).map(([k, m]) => {
-        const h = HOT[diagram][k];
-        return h && <ellipse key={`r-${k}`} className={`ring ring-${m}`} cx={h.cx} cy={h.cy} rx={h.rx + 4} ry={h.ry + 4} />;
+        return hots(diagram, k).map((h, i) => <ellipse key={`r-${k}-${i}`} className={`ring ring-${m}`} cx={h.cx} cy={h.cy} rx={h.rx + 4} ry={h.ry + 4} />);
       })}
       {markers && Object.entries(markers).map(([k, n]) => {
         const s = SPOTS[diagram][k];
@@ -160,6 +166,8 @@ function animal(part: PartFn, has: (k: string) => boolean) {
         <>
           <path d={outline} fill="none" stroke="url(#membrane)" strokeWidth="8" />
           <path d={outline} fill="none" stroke="#fff6e0" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.1 7" className="flow" />
+          {/* The line is thin: a wide unseen band around it takes the tap, so a finger can hit it. */}
+          <path d={outline} fill="none" stroke="transparent" strokeWidth="26" pointerEvents="stroke" />
         </>
       ))}
       {part('mitochondria', (
@@ -189,6 +197,8 @@ function plant(part: PartFn, has: (k: string) => boolean) {
         <>
           <rect x="6" y="6" width="308" height="208" rx="14" fill="none" stroke="url(#wall)" strokeWidth="12" />
           <rect x="6" y="6" width="308" height="208" rx="14" fill="none" stroke="#c9f7a8" strokeWidth="2" strokeDasharray="14 6" opacity="0.8" />
+          {/* Unseen band for the tap: the whole outer edge, 0 to 15, is the wall. */}
+          <rect x="7.5" y="7.5" width="305" height="205" rx="12" fill="none" stroke="transparent" strokeWidth="15" pointerEvents="stroke" />
         </>
       ))}
       {part('cytoplasm', (
@@ -201,6 +211,8 @@ function plant(part: PartFn, has: (k: string) => boolean) {
         <>
           <rect x="16" y="16" width="288" height="188" rx="8" fill="none" stroke="url(#membrane)" strokeWidth="5" />
           <rect x="16" y="16" width="288" height="188" rx="8" fill="none" stroke="#fff6e0" strokeWidth="2" strokeLinecap="round" strokeDasharray="0.1 6" className="flow" />
+          {/* Unseen band for the tap: just inside the wall, 15 to 29, is the membrane. */}
+          <rect x="22" y="22" width="276" height="176" rx="6" fill="none" stroke="transparent" strokeWidth="14" pointerEvents="stroke" />
         </>
       ))}
       {part('vacuole', <Img name="o-vacuole" x={50} y={46} w={156} h={112} anim="breathe-slow" />)}
@@ -227,7 +239,7 @@ function plant(part: PartFn, has: (k: string) => boolean) {
 
 function scope(part: PartFn) {
   const zone = (k: string) => {
-    const h = HOT.microscope[k];
+    const h = hots('microscope', k)[0];
     return <ellipse cx={h.cx} cy={h.cy} rx={h.rx} ry={h.ry} className="zone" />;
   };
   return (

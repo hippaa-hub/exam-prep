@@ -37,7 +37,7 @@ import { TableScreen } from './ui/TableScreen';
 import { WorldScreen } from './ui/adventure/WorldScreen';
 import { GamesTab } from './ui/adventure/GamesTab';
 import { playTaskId } from './content/adventure';
-import { buildCluesSession, buildExplainSession, CLUES_SIZE, CLUES_SIZE_MOCK, CLUES_TASK, EXPLAIN_TASK, journeyLabel, journeyTasks, mockToday, worldsDue } from './engine/journey';
+import { BONUS_TASK, bonusConcepts, buildBonusSession, buildCluesSession, buildExplainSession, journeyCeiling, CLUES_SIZE, CLUES_SIZE_MOCK, CLUES_TASK, EXPLAIN_TASK, journeyLabel, journeyTasks, mockToday, worldsDue } from './engine/journey';
 
 export interface SessionSpec {
   kind: SessionKind;
@@ -405,6 +405,11 @@ export function App({ store = idbStore, packs = allPacks, now = () => new Date()
     const ids = buildCluesSession(pack, currentSave().progress, today, mockToday(pack, today) ? CLUES_SIZE_MOCK : CLUES_SIZE);
     if (ids.length > 0) open({ kind: 'practice', title: "Yesterday's clues", topics: [], ids, task: CLUES_TASK, guided: true });
   };
+  /** The optional bonus round: quick questions on what she has met and not yet got right today. */
+  const startBonus = () => {
+    const ids = buildBonusSession(pack, currentSave().progress, stamp());
+    if (ids.length > 0) open({ kind: 'practice', title: 'Bonus round', topics: [], ids, task: BONUS_TASK, guided: true });
+  };
   /** Explain it like the test: written answers about the worlds of today. */
   const startExplain = () => {
     const sessionsNow = currentSave().sessions;
@@ -758,6 +763,8 @@ export function App({ store = idbStore, packs = allPacks, now = () => new Date()
             onTask={startTask}
             ahead={pack.journey ? undefined : ahead}
             ringWord={pack.journey ? 'learned' : undefined}
+            reach={journeyOn(plan) ? journeyCeiling(pack, save.sessions, today, when, progress) : undefined}
+            bonus={journeyOn(plan) ? { left: bonusConcepts(pack, progress, when).length, start: startBonus } : undefined}
             onToolkit={pack.toolkit ? () => go({ name: 'toolkit', from: 'home' }) : undefined}
             catchUp={(() => {
               const topic = pack.catchUp;

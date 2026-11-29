@@ -10,7 +10,7 @@ import { challengesOf, playTaskId, type World } from '../content/adventure';
 import { conceptOf, itemsOf, type DateKey, type Item, type ItemId, type Pack, type ShortItem } from '../content/types';
 import { daysBetween } from './dates';
 import type { SessionRecord, TodayPlan } from './plan';
-import { type ProgressMap } from './progress';
+import { isDue, type ProgressMap } from './progress';
 import { shuffle, type Rng } from './rng';
 import { learnTaskId, mockTaskId, type Task } from './tasks';
 
@@ -21,6 +21,9 @@ export const CLUES_SIZE = 10;
 export const CLUES_SIZE_MOCK = 12;
 /** Explain it like the test: how many written answers. */
 export const EXPLAIN_SIZE = 3;
+/** The bonus round: optional, after the day's tasks. It never counts as one of the day's tasks. */
+export const BONUS_TASK = 'bonus';
+export const BONUS_SIZE = 10;
 
 /** The world planned for each plan day (from the day's `play` extra). */
 function plannedWorlds(pack: Pack): { day: number; world: string }[] {
@@ -171,4 +174,43 @@ export function journeyLabel(pack: Pack, sessions: readonly SessionRecord[], tod
   if (mock) return worlds.length ? `Catch up on ${worlds.map(title).join(' and ')}, then the final mission` : 'Final mission: a mock test like the real one';
   if (worlds.length) return worlds.map(title).join(', then ');
   return 'Your journey for today';
+}
+
+/**
+ * The things to know she can still earn a step for today (`when` is the stamp right answers are recorded under):
+ * everything she has met, in today's tasks or before, that is not yet right today. A thing she has not learned
+ * yet is not here: its lesson comes on its own day.
+ */
+export function bonusConcepts(pack: Pack, progress: ProgressMap, when: DateKey): string[] {
+  const quick = new Set(itemsOf(pack).filter((it) => it.type !== 'short' && it.type !== 'table').map(conceptOf));
+  return [...quick].filter((c) => (progress[c]?.seen ?? 0) > 0 && isDue(progress[c], when));
+}
+
+/** The bonus round: one quick question for each thing she can still earn a step for today, mistakes first. */
+export function buildBonusSession(pack: Pack, progress: ProgressMap, when: DateKey, size = BONUS_SIZE, rng: Rng = Math.random): ItemId[] {
+  const quick = itemsOf(pack).filter((it) => it.type !== 'short' && it.type !== 'table');
+  const rank = (c: string) => (progress[c]?.fix !== undefined ? 0 : 10) + (progress[c]?.level ?? 0);
+  return shuffle(bonusConcepts(pack, progress, when), rng).sort((a, b) => rank(a) - rank(b)).slice(0, size).map((c) => {
+    const items = quick.filter((it) => conceptOf(it) === c);
+    const recent = progress[c]?.recent ?? [];
+    // A wording she has not met recently, so it is not the question she has just seen.
+    const fresh = items.filter((it) => !recent.includes(it.id));
+    return (fresh[Math.floor(rng() * fresh.length)] ?? items[0]).id;
+  });
+}
+
+/**
+ * What the ring can reach today on a daily journey: one more step for each thing in today's tasks or met before.
+ * Things whose lesson is on a later day cannot be earned today, so they are left out.
+ */
+export function journeyCeiling(pack: Pack, sessions: readonly SessionRecord[], today: DateKey, when: DateKey, progress: ProgressMap): { percent: number; left: number } {
+  const byId = new Map(itemsOf(pack).map((it) => [it.id, it]));
+  const reach = new Set<string>(Object.keys(progress).filter((c) => (progress[c]?.seen ?? 0) > 0));
+  for (const w of pack.adventure?.worlds ?? []) if (worldsDue(pack, sessions, today).includes(w.id)) for (const c of conceptsOfWorld(w)) reach.add(c);
+  const mock = mockToday(pack, today);
+  for (const id of pack.mocks?.find((m) => m.id === mock)?.partA ?? []) { const it = byId.get(id); if (it) reach.add(conceptOf(it)); }
+  const concepts = [...new Set(itemsOf(pack).map(conceptOf))];
+  const canGain = (c: string) => reach.has(c) && isDue(progress[c], when);
+  const sum = concepts.reduce((n, c) => n + Math.min(3, (progress[c]?.level ?? 0) + (canGain(c) ? 1 : 0)), 0);
+  return { percent: concepts.length ? Math.round((sum / (concepts.length * 3)) * 100) : 0, left: concepts.filter(canGain).length };
 }
