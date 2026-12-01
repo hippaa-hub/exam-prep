@@ -98,7 +98,8 @@ describe.each(packs.filter((p) => !p.journey).map((p) => [p.id, p] as const))('t
     const lastDay = average(results.map((r) => r.answersPerDay[r.answersPerDay.length - 2]));
     console.log(`two rounds a day: ${ready}% ready, about ${perDay} answers a day and ${lastDay} on the last day; ring ${average(results.map((r) => r.ringEve))}% the evening before, ${average(results.map((r) => r.ringExam))}% after the warm-up`, results[0].topics);
     expect(ready).toBeGreaterThanOrEqual(80);
-    expect(perDay).toBeLessThanOrEqual(40); // about 20 minutes
+    // A one-evening pack has no earlier days to measure.
+    if (pack.plan.length > 1) expect(perDay).toBeLessThanOrEqual(40); // about 20 minutes
     expect(lastDay).toBeLessThanOrEqual(90); // about an hour, before the Mock Exam
     for (const r of results) expect(r.untouched).toBe(0);
   });
