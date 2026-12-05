@@ -155,6 +155,8 @@ export const c4: Topic = {
     row('c4-tbl-wall', 'Cell wall', 'Plant only', 'Surrounds the membrane', FUN[4]),
     row('c4-tbl-chloro', 'Chloroplast', 'Plant only', 'In the cytoplasm', FUN[5]),
     row('c4-tbl-vacuole', 'Vacuole (large, permanent)', 'Plant only', 'In the cytoplasm', FUN[6]),
+    // Added 5 Dec after a slide-by-slide check.
+    { ...choice('c4-mito-number', 'Highly active tissues like the liver need a lot of energy. How many mitochondria can one cell have?', 'Up to 100,000', ['Exactly 1', 'About 10', 'None'], 'Highly active tissues like the liver may contain up to 100,000 mitochondria per cell.'), whyNot: {'Exactly 1': 'Active cells have many: up to 100,000.', 'About 10': 'Far more: up to 100,000.', 'None': 'Every active cell needs mitochondria for energy.'} },
   ], [
     ['c4-membrane', /^c4-membrane-/],
     ['c4-nucleus', /^c4-nucleus-/],

@@ -86,6 +86,10 @@ export const c3: Topic = {
     pair('c3-io-1', 'Oxygen', IO, 'Taken in', 'Oxygen is taken in for respiration, together with glucose.'),
     pair('c3-io-2', 'Carbon dioxide', IO, 'Waste out', 'Carbon dioxide is a waste product. Cells must expel it (push it out).'),
     pair('c3-io-3', 'Minerals', IO, 'Taken in', 'Cells need minerals. They also need water as a solvent and fats for membranes.'),
+    // Added 5 Dec after a slide-by-slide check.
+    { ...choice('c3-system-share', 'Cells vary greatly in size and shape. What do typical plant and animal cells share?', 'Common structural aspects', ['The same size', 'The same shape', 'Nothing at all'], 'Although cells vary in size and shape, typical plant and animal cells share common structural aspects.'), whyNot: {'The same size': 'Cells vary greatly in size.', 'The same shape': 'Cells vary greatly in shape.', 'Nothing at all': 'They share common structural aspects.'} },
+    { ...choice('c3-t1-malfunction', 'When do diseases occur, according to the slide?', 'When specific cells malfunction (do not work properly)', ['When cells make insulin', 'When cells take in glucose', 'When cells have a membrane'], 'Diseases occur when specific cells malfunction. In Type 1 diabetes the beta-cells are destroyed.'), whyNot: {'When cells make insulin': 'Making insulin is the healthy job of beta-cells.', 'When cells take in glucose': 'Taking in glucose is normal: cells need it.', 'When cells have a membrane': 'Every cell has a membrane.'} },
+    { ...choice('c3-t1-reprogram', 'Researchers want to reprogram other body cells to make insulin. What would this eliminate?', 'Constant insulin injections', ['All cells', 'Glucose', 'The pancreas'], 'Bio-engineering future: other body cells could make insulin, eliminating constant injections.'), whyNot: {'All cells': 'Cells are needed. The aim is to stop the injections.', 'Glucose': 'Cells need glucose as food fuel.', 'The pancreas': 'The aim is to stop the constant injections.'} },
   ], [
     ['c3-system', /^c3-(system-|interdep)/],
     ['c3-beta-cells', /^c3-(beta-|pancreas)/],

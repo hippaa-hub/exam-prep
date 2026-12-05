@@ -84,6 +84,10 @@ export const c2: Topic = {
       [cell(SHAPES[0], SHAPES), cell(OUTER[0], OUTER), cell(COLOUR[0], COLOUR)]),
     tableRow('c2-tbl-animal', PVA, 'Animal cells', ['Shape', 'Outer layer', 'Colour or staining'],
       [cell(SHAPES[1], SHAPES), cell(OUTER[1], OUTER), cell(COLOUR[1], COLOUR)]),
+    // Added 5 Dec after a slide-by-slide check.
+    { ...choice('c2-hooke-english', 'Where was Robert Hooke from?', 'England: he was an English scientist', ['The Netherlands', 'Greece', 'Georgia'], 'The slide says: English scientist Robert Hooke.'), whyNot: {'The Netherlands': 'The slide calls Hooke an English scientist.', 'Greece': 'The slide calls Hooke an English scientist.', 'Georgia': 'The slide calls Hooke an English scientist.'} },
+    { ...choice('c2-hooke-bark', 'Hooke looked at a thin wafer (slice) of cork. Cork is…', 'Tree bark', ['A leaf', 'An animal bone', 'A stone'], 'Hooke examined a thin wafer of tree bark: cork.'), whyNot: {'A leaf': 'Cork is tree bark.', 'An animal bone': 'Cork comes from a tree: it is bark.', 'A stone': 'Cork comes from a tree: it is bark.'} },
+    { ...choice('c2-leeu-precision', 'Leeuwenhoek built ___ lenses, up to 200×. Which word?', 'high-precision', ['very weak', 'coloured', 'plastic'], 'Leeuwenhoek built high-precision lenses up to 200×.'), whyNot: {'very weak': 'His lenses were strong: up to 200×.', 'coloured': 'The slide says high-precision lenses.', 'plastic': 'The slide says high-precision lenses.'} },
   ], [
     ['c2-ancient', /^c2-(ancient|single)$/],
     ['c2-janssen', /^c2-janssen-/],
