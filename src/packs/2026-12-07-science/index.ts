@@ -54,6 +54,13 @@ export const pack: Pack = {
   // Each world owns its own material; Friday's Biology Detective is the mixed review; the weekend is the two mocks.
   // Only these tasks: no optional practice anywhere. Topics are listed only for the countdown's own bookkeeping.
   journey: true,
+  // Sunday 6 Dec, the day before the test (Jenia, 5 Dec): one study day less. No tasks, only cards with every written
+  // question and its answer from the three decks, with their own score (not part of the ring).
+  review: {
+    title: 'Questions from the slides, with answers',
+    intro: 'Every question you practised, one for each thing to know, from the three slide decks. Say your answer, open the card, then mark it: I knew it, or Not yet.',
+    items: Object.values(written).flat().map((w) => ({ q: w.prompt, a: w.model })),
+  },
   adventure,
   lessons,
   plan: [
@@ -63,8 +70,8 @@ export const pack: Pack = {
     { day: -5, label: 'Learn how we see cells, then the Microscopic Escape Room', topics: ['C2'], extras: [{ kind: 'play', world: 'escape', title: 'Microscopic Escape Room' }] },
     { day: -4, label: 'Learn about stem cells and medicine, then the Stem Cell Hospital', topics: ['C1'], extras: [{ kind: 'play', world: 'hospital', title: 'Stem Cell Hospital' }] },
     { day: -3, label: 'Biology Detective: cases from the whole week', extras: [{ kind: 'play', world: 'detective', title: 'Biology Detective' }] },
-    { day: -2, label: 'Final mission 1: a mock test', mock: 'mock-1' },
-    { day: -1, label: 'Final mission 2: a mock test', mock: 'mock-2' },
+    { day: -2, label: 'Final mission: a mock test', mock: 'mock-1' },
+    { day: -1, label: 'Free day: read the questions and answers from the slides', rest: true },
   ],
   examTips: [
     {

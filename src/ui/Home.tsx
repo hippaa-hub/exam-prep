@@ -141,7 +141,7 @@ export function Home({
   // A free day in the plan (History, Jenia 5 Dec): no tasks, just rest.
   const restDay = !!pack.journey && plan.phase !== 'exam-day' && !!pack.plan.find((d) => d.day === -plan.daysToGo)?.rest;
   const lola = restDay
-    ? { text: pack.review ? `Free day today, ${name}! Just read the guide's questions and answers below, slowly. Tomorrow morning: a three-minute warm-up, then the test.` : `Free day today, ${name}! Rest. Tomorrow morning: a three-minute warm-up, then the test. You can do it!`, mood: 'cheer' as Mood }
+    ? { text: pack.review ? `Free day today, ${name}! Just read the questions and answers below, slowly, and mark each one. Tomorrow morning: a three-minute warm-up, then the test.` : `Free day today, ${name}! Rest. Tomorrow morning: a three-minute warm-up, then the test. You can do it!`, mood: 'cheer' as Mood }
     : lolaSays(plan, tasks, finished, name);
   const next = nextTask(tasks);
   const doneCount = tasks.filter((t) => t.done).length;
