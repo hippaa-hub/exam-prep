@@ -243,7 +243,7 @@ export function Home({
           {tasks.length > 0 && <span className="count-chip">{doneCount} of {tasks.length} done</span>}
         </div>
         <h2 id="today-h">{plan.label}</h2>
-        {restDay && pack.review && <ReviewCards review={pack.review} />}
+        {restDay && pack.review && <ReviewCards review={pack.review} packId={pack.id} />}
         {plan.catchUp.length > 0 && (
           <ul className="chip-list">
             {plan.topics.map((t) => (
@@ -454,26 +454,54 @@ export function Home({
  * The free day's cards (History, Jenia 5 Dec): the teacher's own questions on the front, the answer on the back.
  * Only for reading: nothing here is marked or counted in the ring.
  */
-function ReviewCards({ review }: { review: NonNullable<Pack['review']> }) {
+function ReviewCards({ review, packId }: { review: NonNullable<Pack['review']>; packId: string }) {
+  const key = `review-known:${packId}`;
   const [open, setOpen] = useState<Set<number>>(new Set());
+  // Her own marks for these cards: kept on this phone, separate from the ring (Jenia, 5 Dec: "its own scale").
+  const [known, setKnown] = useState<Record<number, boolean>>(() => {
+    try { return JSON.parse(localStorage.getItem(key) ?? '{}') as Record<number, boolean>; } catch { return {}; }
+  });
+  const mark = (i: number, ok: boolean) => {
+    play(ok ? 'right' : 'almost');
+    setKnown((k) => {
+      const n = { ...k, [i]: ok };
+      try { localStorage.setItem(key, JSON.stringify(n)); } catch { /* private mode: the score just is not kept */ }
+      return n;
+    });
+  };
   const flip = (i: number) => {
     play('almost');
     setOpen((o) => { const n = new Set(o); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   };
+  const total = review.items.length;
+  const knownCount = review.items.filter((_, i) => known[i]).length;
   return (
     <div className="review-list">
       <h3>{review.title}</h3>
       <p className="muted small">{review.intro}</p>
+      <div className="review-score" role="img" aria-label={`Guide questions: ${knownCount} of ${total} known`}>
+        <div className="review-score-top"><strong>Guide questions</strong><span>{knownCount} of {total} known</span></div>
+        <div className="review-bar"><div style={{ width: `${Math.round((knownCount / total) * 100)}%` }} /></div>
+        <p className="muted small">This score is only for these cards. It is not part of your ring.</p>
+      </div>
       <ol>
         {review.items.map((r, i) => (
           <li key={r.q}>
-            <button type="button" className={`review-card${open.has(i) ? ' open' : ''}`} onClick={() => flip(i)} aria-expanded={open.has(i)}>
-              <span className="review-num">{i + 1} / {review.items.length}</span>
-              <strong>{r.q}</strong>
-              {open.has(i)
-                ? <span className="review-answer">{r.a}</span>
-                : <span className="review-hint">Say your answer, then tap to see the guide's answer</span>}
-            </button>
+            <div className={`review-card${open.has(i) ? ' open' : ''}${known[i] ? ' known' : ''}`}>
+              <button type="button" className="review-front" onClick={() => flip(i)} aria-expanded={open.has(i)}>
+                <span className="review-num">{i + 1} / {total}{known[i] ? ' · ✓ known' : known[i] === false ? ' · not yet' : ''}</span>
+                <strong>{r.q}</strong>
+                {open.has(i)
+                  ? <span className="review-answer">{r.a}</span>
+                  : <span className="review-hint">Say your answer, then tap to see the guide's answer</span>}
+              </button>
+              {open.has(i) && (
+                <div className="review-marks">
+                  <button type="button" className={`btn small${known[i] ? ' primary' : ''}`} onClick={() => mark(i, true)}>✓ I knew it</button>
+                  <button type="button" className={`btn small${known[i] === false ? ' primary' : ''}`} onClick={() => mark(i, false)}>Not yet</button>
+                </div>
+              )}
+            </div>
           </li>
         ))}
       </ol>

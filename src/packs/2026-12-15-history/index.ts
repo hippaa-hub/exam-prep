@@ -55,7 +55,7 @@ export const pack: Pack = {
   // (Jenia, 5 Dec). Only for reading: not marked, not part of the ring.
   review: {
     title: 'The guide\'s questions, with answers',
-    intro: 'The 8 "Practise these questions" from your Revision Guide. The answers are the guide\'s own words. Just for reading: this is not part of your ring.',
+    intro: 'The 8 "Practise these questions" from your Revision Guide. The answers are the guide\'s own words. Say your answer, open the card, then mark it: I knew it, or Not yet.',
     items: [
       { q: 'Why is Dmanisi important for the history of the whole world?',
         a: 'Archaeologists found skulls and bones about 1.8 million years old. They are the oldest early humans found outside Africa.\nDmanisi skull: shows early humans left Africa and reached the Caucasus.' },

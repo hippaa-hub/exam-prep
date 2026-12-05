@@ -990,3 +990,13 @@ textarea:focus { outline: none; border-color: var(--blue); }
 .review-hint { font-size: 0.85rem; color: #b5651d; font-weight: 700; }
 .review-answer { line-height: 1.5; white-space: pre-line; }
 .review-list li { background: none; border: 0; padding: 0; }
+
+.review-card { cursor: default; }
+.review-card.known { border-color: #4caf50; background: #f1faf0; }
+.review-front { all: unset; display: grid; gap: 6px; cursor: pointer; width: 100%; }
+.review-marks { display: flex; gap: 8px; margin-top: 10px; }
+.review-marks .btn { flex: 1; }
+.review-score { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; margin: 8px 0; }
+.review-score-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.review-bar { height: 12px; background: #f0e6d8; border-radius: 6px; overflow: hidden; margin: 6px 0 4px; }
+.review-bar div { height: 100%; background: #b5651d; border-radius: 6px; transition: width 0.3s; }
