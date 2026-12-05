@@ -983,3 +983,10 @@ textarea:focus { outline: none; border-color: var(--blue); }
 .review-list li { background: var(--card, #fff); border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
 .review-list li p { margin: 0 0 6px; line-height: 1.45; }
 .review-list li p:last-child { margin: 0; color: var(--ink-soft); }
+
+.review-card { width: 100%; text-align: left; display: grid; gap: 6px; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; font: inherit; color: inherit; cursor: pointer; box-shadow: 0 3px 0 var(--line); }
+.review-card.open { background: #fff8ec; border-color: #e0a85a; }
+.review-num { font-size: 0.75rem; font-weight: 800; color: var(--ink-soft); }
+.review-hint { font-size: 0.85rem; color: #b5651d; font-weight: 700; }
+.review-answer { line-height: 1.5; white-space: pre-line; }
+.review-list li { background: none; border: 0; padding: 0; }

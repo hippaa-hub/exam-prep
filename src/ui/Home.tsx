@@ -243,20 +243,7 @@ export function Home({
           {tasks.length > 0 && <span className="count-chip">{doneCount} of {tasks.length} done</span>}
         </div>
         <h2 id="today-h">{plan.label}</h2>
-        {restDay && pack.review && (
-          <div className="review-list">
-            <h3>{pack.review.title}</h3>
-            <p className="muted small">{pack.review.intro}</p>
-            <ol>
-              {pack.review.items.map((r) => (
-                <li key={r.q}>
-                  <p><strong>{r.q}</strong></p>
-                  <p>{r.a}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
+        {restDay && pack.review && <ReviewCards review={pack.review} />}
         {plan.catchUp.length > 0 && (
           <ul className="chip-list">
             {plan.topics.map((t) => (
@@ -460,5 +447,36 @@ export function Home({
       <p className="muted small center">Your progress is saved on this phone only.</p>
       <button type="button" className="text-link" onClick={onParent}>For parents</button>
     </>
+  );
+}
+
+/**
+ * The free day's cards (History, Jenia 5 Dec): the teacher's own questions on the front, the answer on the back.
+ * Only for reading: nothing here is marked or counted in the ring.
+ */
+function ReviewCards({ review }: { review: NonNullable<Pack['review']> }) {
+  const [open, setOpen] = useState<Set<number>>(new Set());
+  const flip = (i: number) => {
+    play('almost');
+    setOpen((o) => { const n = new Set(o); if (n.has(i)) n.delete(i); else n.add(i); return n; });
+  };
+  return (
+    <div className="review-list">
+      <h3>{review.title}</h3>
+      <p className="muted small">{review.intro}</p>
+      <ol>
+        {review.items.map((r, i) => (
+          <li key={r.q}>
+            <button type="button" className={`review-card${open.has(i) ? ' open' : ''}`} onClick={() => flip(i)} aria-expanded={open.has(i)}>
+              <span className="review-num">{i + 1} / {review.items.length}</span>
+              <strong>{r.q}</strong>
+              {open.has(i)
+                ? <span className="review-answer">{r.a}</span>
+                : <span className="review-hint">Say your answer, then tap to see the guide's answer</span>}
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
