@@ -20,7 +20,7 @@ const photoOf: Record<string, string> = {
   'c1-cells': 'c1-living-things', 'c1-form-function': 'c1-cell-shapes', 'c1-system': 'c3-system',
   'c1-stem-cell': 'c1-stem-cell', 'c1-stem-types': 'c1-stem-cell', 'c1-medicine': 'c1-medicine', 'c1-ethics': 'c1-ethics',
   'c2-ancient': 'c2-water-drop-lens', 'c2-janssen': 'c2-janssen', 'c2-hooke': 'c2-hooke-cork', 'c2-leeuwenhoek': 'c2-leeuwenhoek',
-  'c2-parts': 'c2-student-microscope', 'c2-magnification': 'c2-student-microscope', 'c2-plant-animal': 'c2-plant-animal-view',
+  'c2-magnification': 'c2-student-microscope', 'c2-plant-animal': 'c2-plant-animal-view',
   'c3-system': 'c3-system', 'c3-beta-cells': 'c3-beta-cells', 'c3-diabetes': 'c3-insulin-pen',
   'c3-respiration': 'c3-respiration', 'c3-needs': 'c3-respiration',
   'c4-membrane': 'c3-membrane', 'c4-nucleus': 'c3-nucleus', 'c4-nucleolus': 'c3-nucleus', 'c4-cytoplasm': 'c3-animal-cell',

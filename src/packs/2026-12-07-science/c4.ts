@@ -145,7 +145,7 @@ export const c4: Topic = {
     pair('c4-fi-cyto', 'Cytoplasm', FOUND, 'Plant and animal', 'Plant and animal cells both have cytoplasm inside the membrane.'),
 
     choice('c4-named', 'The big plant cell picture in your slides names two more parts without explaining them. Which two?',
-      'Golgi body and endoplasmic reticulum', ['Heart and lungs', 'Stage and eyepiece', 'Insulin and glucose'],
+      'Golgi body and endoplasmic reticulum', ['Heart and lungs', 'Lenses and a tube', 'Insulin and glucose'],
       'The plant cell picture also labels the Golgi body and the endoplasmic reticulum. The slides only name them.'),
     // The teacher's table: Organelles of plant and animal cells
     row('c4-tbl-membrane', 'Cell membrane', 'Plant and animal', 'Outer surface', FUN[0]),

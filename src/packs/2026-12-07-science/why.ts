@@ -145,7 +145,7 @@ export const whyNot: Record<string, Record<string, string>> = {
   },
   'c4-named': {
     'Heart and lungs': 'Those are organs of the body, not parts of a cell.',
-    'Stage and eyepiece': 'Those are parts of a microscope, not of a cell.',
+    'Lenses and a tube': 'Those make a microscope, not a cell.',
     'Insulin and glucose': 'Those are substances, not parts drawn in the cell.',
   },
 
@@ -179,16 +179,6 @@ export const whyNot: Record<string, Record<string, string>> = {
     '"Cellae"': 'Cellae were the monks\' rooms. They gave Hooke the word cells. Leeuwenhoek said animalcules.',
     '"Cells"': 'Cells was Hooke\'s word for the empty boxes in cork. Leeuwenhoek called living ones animalcules.',
     '"Microscopes"': 'A microscope is the tool. The swimming cells were called animalcules.',
-  },
-  'c2-nosepiece': {
-    'The eyepiece': 'The eyepiece is the lens you look through. The nosepiece holds and turns the objectives.',
-    'The diaphragm': 'The diaphragm controls the light. The revolving nosepiece changes the objective lens.',
-    'The stage clips': 'Stage clips hold the slide still. The revolving nosepiece changes the objective lens.',
-  },
-  'c2-diaphragm': {
-    'The magnification': 'Magnification comes from the eyepiece and objective lenses, not from the light.',
-    'The focus': 'Focus is the coarse and fine knobs. The light source and diaphragm control brightness.',
-    'How the slide is held': 'The stage clips hold the slide. The light and diaphragm control brightness.',
   },
   'c2-formula': {
     'Eyepiece + objective': 'You multiply, not add. 10× and 40× give 400×, not 50×.',
@@ -329,7 +319,6 @@ export const simple: Record<string, string> = {
   'c2-janssen': 'In 1590 the Janssens put lenses in a sliding tube: the first compound microscope, up to 10×.',
   'c2-hooke': 'In 1665 Hooke saw empty boxes in cork at 50× and named them cells after monks\' rooms, cellae.',
   'c2-leeuwenhoek': 'Around 1670 Leeuwenhoek made 200× lenses and was the first to see living cells, his animalcules.',
-  'c2-parts': 'Eyepiece 10×, objectives 4×, 10×, 40× on a turning nosepiece, a stage for the slide, knobs to focus, light below.',
   'c2-magnification': 'Multiply the eyepiece by the objective: 10 × 40 = 400×.',
   'c2-plant-animal': 'Plant cells are boxes with a thick wall and green chloroplasts; animal cells are rounded, membrane only, stained blue or pink.',
   'c3-system': 'A system is a group of parts that need each other and work together for one job.',
@@ -362,7 +351,6 @@ export const examples: Record<string, string[]> = {
   'c2-janssen': ['1590', 'Lenses stacked in a sliding tube', 'Up to 10×'],
   'c2-hooke': ['1665, a slice of cork', 'About 50×', 'Cellae = monks\' rooms'],
   'c2-leeuwenhoek': ['About 1670, up to 200×', 'Bacteria, yeast, blood cells', '"Animalcules" = tiny animals'],
-  'c2-parts': ['Eyepiece: usually 10×', 'Objectives: 4×, 10×, 40×', 'Coarse knob fast, fine knob careful'],
   'c2-magnification': ['10 × 4 = 40×', '10 × 10 = 100×', '10 × 40 = 400×'],
   'c2-plant-animal': ['Plant: box shape, thick wall', 'Plant: green chloroplasts', 'Animal: stained blue or pink'],
   'c3-system': ['A cell: organelles working together', 'Each organelle has its own task'],

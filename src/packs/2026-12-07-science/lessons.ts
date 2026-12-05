@@ -172,7 +172,7 @@ const membrane: Lesson = {
 const escape: Lesson = {
   topic: 'escape',
   title: 'How we see cells',
-  blurb: 'The people who first saw cells, and how a microscope works.',
+  blurb: 'The people who first saw cells, and how much bigger a microscope makes them.',
   cards: [
     card('e-ancient', '💧', 'Before microscopes', 'Long ago there were no microscopes.', 'c2-water-drop-lens', [
       ['People used pieces of curved glass, drops of water and clear pebbles.', 'They worked as simple single lenses.'],
@@ -196,15 +196,6 @@ const escape: Lesson = {
       ['He was surprised by the swimming life. He called the cells "animalcules".', 'Animalcules = tiny animals.'],
     ], ['What did Leeuwenhoek call the tiny living things?', ['Animalcules', 'Cellae', 'Organelles'], 0,
       'Animalcules means tiny animals.'], 'Leeuwenhoek 1670: 200×, living bacteria, "animalcules".'),
-    card('e-parts', '🔬', 'Parts of the microscope', 'A modern compound light microscope.', 'c2-student-microscope', [
-      ['Eyepiece (ocular lens): you look through it. It magnifies, usually 10×.', 'Magnify = make bigger.'],
-      ['Revolving nosepiece: holds the objective lenses. You turn it.', 'Revolving = turning.'],
-      ['Objective lenses: the main magnification, 4×, 10× or 40×.', 'They are close to the slide.'],
-      ['Stage and stage clips: the flat platform that holds the slide.', 'The clips keep the slide still.'],
-      ['Coarse knob: focuses fast. Fine knob: focuses with precision (exactly).', 'Use coarse first, then fine.'],
-      ['Light source and diaphragm: control how bright the light is.', 'The diagram also names the body tube, the condenser and the base.'],
-    ], ['Which part holds the objective lenses?', ['The revolving nosepiece', 'The stage', 'The eyepiece'], 0,
-      'The nosepiece turns, so you can change lens.'], 'Eyepiece 10×, objectives 4×/10×/40×, stage, knobs, light.'),
     card('e-total', '✖️', 'Total magnification', 'How many times bigger is the cell?', 'c2-student-microscope', [
       ['Total magnification = eyepiece × objective', 'You multiply the two lenses.'],
       ['10 × 4 = 40×,   10 × 10 = 100×,   10 × 40 = 400×', 'The 40× objective makes cells look biggest.'],

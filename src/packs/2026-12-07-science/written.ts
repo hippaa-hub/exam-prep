@@ -52,12 +52,6 @@ export const written: Record<string, ShortItem[]> = {
       idea('He was the first to see living bacteria, yeast and blood cells', 'first', 'living', 'bacteria', 'yeast', 'blood', 'alive'),
       idea('He called them "animalcules", tiny animals', 'animalcule', 'tiny animal', 'small animal'),
     ], 'Around 1670 Antonie van Leeuwenhoek built high-precision lenses up to 200×. He was the first human to observe living bacteria, yeast and blood cells. He was surprised by the swimming life in water drops. He nicknamed the living single cells "animalcules", tiny animals.'),
-    short('w-compound', 'c2-parts', 'Describe a compound light microscope. Name at least three parts and say what each one does.', [
-      idea('Eyepiece (ocular lens): makes the image bigger, usually 10×', 'eyepiece', 'ocular'),
-      idea('Objective lenses: 4×, 10×, 40×, held on the revolving nosepiece', 'objective', 'nosepiece'),
-      idea('Stage and clips hold the slide; coarse and fine knobs focus', 'stage', 'clip', 'knob', 'focus', 'coarse', 'fine'),
-      idea('Light source and diaphragm control how bright the light is', 'light', 'diaphragm', 'bright'),
-    ], 'A compound light microscope has an ocular lens (eyepiece). It magnifies the image, usually 10×. The revolving nosepiece holds the objective lenses (4×, 10×, 40×). They give the main magnification. The stage and stage clips hold the slide. The coarse knob focuses fast and the fine knob focuses with precision. The light source and diaphragm control the brightness of the light.', 3),
     short('w-magnification', 'c2-magnification', 'Describe how to work out the total magnification of a microscope. Use an example.', [
       idea('Multiply the two magnifications', 'multipl', 'times', 'x'),
       idea('The eyepiece (ocular lens)', 'eyepiece', 'ocular'),

@@ -1,6 +1,7 @@
 // C2: How do we see cells? From the deck "How Do We See Cells?" (6 slides): the history of the microscope,
-// the parts of a compound light microscope, and plant vs animal cells under the microscope.
-import { cell, choice, match, order, pair, tableRow, withConcepts } from '../../content/build';
+// total magnification, and plant vs animal cells under the microscope. The parts of the microscope (how it is built)
+// were removed at Jenia's request (5 Dec).
+import { cell, choice, order, pair, tableRow, withConcepts } from '../../content/build';
 import type { Topic } from '../../content/types';
 
 const PA: [string, string] = ['Plant cell', 'Animal cell'];
@@ -8,15 +9,6 @@ const HL: [string, string] = ['Hooke', 'Leeuwenhoek'];
 const MAGS = ['Up to 10×', 'About 50×', 'Up to 200×', 'About 400×'];
 const notMag = (right: string) => MAGS.filter((m) => m !== right);
 
-const JOBS = [
-  'Makes the image bigger, usually 10×',
-  'Holds the objective lenses',
-  'Main magnification: 4×, 10×, 40×',
-  'Flat platform that holds the slide',
-  'Focus: fast or very careful',
-  'Controls how bright the light is',
-];
-const PARTS = 'Microscope parts';
 const PVA = 'Plant vs animal cells';
 const SHAPES = ['Box-like, rigid (stiff)', 'Rounded, irregular, flexible'];
 const OUTER = ['Thick cell wall', 'Flexible cell membrane only'];
@@ -80,32 +72,6 @@ export const c2: Topic = {
       'Leeuwenhoek sees living "animalcules" (1670)',
     ], 'First ancient lenses. Then Janssen 1590, Hooke 1665, Leeuwenhoek 1670.'),
 
-    // Parts of the compound light microscope
-    match('c2-parts-1', 'Match each part of the microscope to what it does.', [
-      ['Ocular lens (eyepiece)', 'Makes the image bigger, usually 10×'],
-      ['Revolving nosepiece', 'Holds the objective lenses'],
-      ['Objective lenses', 'Main magnification: 4×, 10×, 40×'],
-      ['Stage and stage clips', 'Flat platform that holds the slide'],
-    ], 'Eyepiece 10×. The nosepiece holds the objectives. Objectives 4×, 10×, 40×. The stage holds the slide.'),
-    match('c2-parts-2', 'Match each part of the microscope to what it does.', [
-      ['Coarse knob', 'Focuses the image fast'],
-      ['Fine knob', 'Focuses very carefully'],
-      ['Light source and diaphragm', 'Controls how bright the light is'],
-      ['Eyepiece', 'The lens you look through'],
-    ], 'Coarse knob: fast focus. Fine knob: careful focus. Light and diaphragm: how bright.'),
-    choice('c2-nosepiece', 'Which part do you turn to change from the 4× objective lens to the 40×?',
-      'The revolving nosepiece', ['The eyepiece', 'The diaphragm', 'The stage clips'],
-      'The revolving (turning) nosepiece holds the objective lenses. You turn it to change the lens over the slide.'),
-    choice('c2-diaphragm', 'What do the light source and the diaphragm control?',
-      'How bright the light is', ['The magnification', 'The focus', 'How the slide is held'],
-      'The light source and the diaphragm control how bright the light is.'),
-    tableRow('c2-tbl-eyepiece', PARTS, 'Ocular lens (eyepiece)', ['What it does'], [cell(JOBS[0], JOBS)]),
-    tableRow('c2-tbl-nosepiece', PARTS, 'Revolving nosepiece', ['What it does'], [cell(JOBS[1], JOBS)]),
-    tableRow('c2-tbl-objective', PARTS, 'Objective lenses', ['What it does'], [cell(JOBS[2], JOBS)]),
-    tableRow('c2-tbl-stage', PARTS, 'Stage and stage clips', ['What it does'], [cell(JOBS[3], JOBS)]),
-    tableRow('c2-tbl-knobs', PARTS, 'Coarse and fine knobs', ['What it does'], [cell(JOBS[4], JOBS)]),
-    tableRow('c2-tbl-light', PARTS, 'Light source and diaphragm', ['What it does'], [cell(JOBS[5], JOBS)]),
-
     // Total magnification
     choice('c2-formula', 'How do you work out the total magnification of a compound microscope?',
       'Eyepiece × objective', ['Eyepiece + objective', 'Objective − eyepiece', 'Eyepiece ÷ objective'],
@@ -133,7 +99,6 @@ export const c2: Topic = {
     ['c2-janssen', /^c2-janssen-/],
     ['c2-hooke', /^c2-(hooke-|hl-)/],
     ['c2-leeuwenhoek', /^c2-(leeu-|timeline)/],
-    ['c2-parts', /^c2-(parts-|nosepiece|diaphragm|tbl-(eyepiece|nosepiece|objective|stage|knobs|light))/],
     ['c2-magnification', /^c2-(formula|total-|biggest)/],
     ['c2-plant-animal', /^c2-(pa-|tbl-(plant|animal))/],
   ]),

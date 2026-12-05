@@ -9,7 +9,7 @@ export const escape: World = {
   img: 'w-escape',
   colour: '#b5761d',
   badge: 'Escape Artist',
-  story: 'You are locked in an old science room. To get out, solve the puzzles of the microscope. Each room has a lock.',
+  story: 'You are locked in an old science room. To get out, solve the puzzles about seeing cells. Each room has a lock.',
   levels: [
     {
       stage: 1, title: 'Room 1: The history door',
@@ -75,40 +75,9 @@ export const escape: World = {
       ],
     },
     {
-      stage: 2, title: 'Room 2: The microscope lock',
-      intro: 'The second lock is a microscope. Know every part to open it.',
+      stage: 2, title: 'Room 2: The cell lock',
+      intro: 'The second lock shows cells under the microscope. Tell plant and animal cells apart to open it.',
       challenges: [
-        {
-          id: 'label-scope', kind: 'label', concept: 'c2-parts', diagram: 'microscope',
-          spots: ['eyepiece', 'nosepiece', 'objectives', 'stage', 'coarse', 'fine', 'light'],
-          prompt: 'Name the parts of the microscope.',
-          hint: 'You look through the top. The big knob is coarse, the small knob is fine.',
-          why: 'You look through the eyepiece on top. The nosepiece holds the objective lenses. The slide sits on the stage. Two knobs focus. The light is at the bottom.',
-        },
-        {
-          id: 'tap-nose', kind: 'tap', concept: 'c2-parts', diagram: 'microscope', answer: 'nosepiece',
-          prompt: 'Tap the part you turn to change the objective lens.',
-          hint: 'It holds the objective lenses and it revolves (turns).',
-          why: 'The revolving nosepiece holds the objective lenses. Turn it to change lens.',
-        },
-        {
-          id: 'tap-fine', kind: 'tap', concept: 'c2-parts', diagram: 'microscope', answer: 'fine',
-          prompt: 'Tap the knob that focuses slowly and exactly.',
-          hint: 'There are two knobs. The fine one is smaller.',
-          why: 'The fine knob focuses with precision (exactly). The coarse knob focuses fast.',
-        },
-        {
-          id: 'match-parts', kind: 'match', concept: 'c2-parts',
-          pairs: [
-            ['Eyepiece', 'You look through it (usually 10×)'],
-            ['Stage clips', 'Hold the slide still'],
-            ['Coarse knob', 'Focuses fast'],
-            ['Diaphragm', 'Controls how bright the light is'],
-          ],
-          prompt: 'Match each part to its job.',
-          hint: 'The diaphragm works with the light source.',
-          why: 'Eyepiece: you look through it. Clips: hold the slide. Coarse knob: fast focus. Diaphragm: brightness.',
-        },
         {
           id: 'pa-sort', kind: 'sort', concept: 'c2-plant-animal', photo: 'c2-plant-animal-view',
           bins: ['Plant cell', 'Animal cell'],
@@ -147,14 +116,14 @@ export const escape: World = {
           id: 'too-small', kind: 'pick', concept: 'c2-magnification',
           story: 'You look at a cell with the 10× eyepiece and the 4× objective. The cell is too small to see well.',
           prompt: 'What should you do?',
-          options: ['Turn the nosepiece to the 40× objective', 'Open the diaphragm', 'Move the stage clips', 'Look with only one eye'],
-          answer: 'Turn the nosepiece to the 40× objective',
+          options: ['Change to the 40× objective lens', 'Change to a 2× objective lens', 'Add the numbers: 10 + 4', 'Look with only one eye'],
+          answer: 'Change to the 40× objective lens',
           whyNot: {
-            'Open the diaphragm': 'The diaphragm changes the brightness, not the size.',
-            'Move the stage clips': 'The clips only hold the slide still.',
+            'Change to a 2× objective lens': 'A smaller objective makes the cell look even smaller.',
+            'Add the numbers: 10 + 4': 'You never add. You multiply eyepiece × objective.',
             'Look with only one eye': 'That does not change the magnification.',
           },
-          hint: 'Which part changes the magnification?',
+          hint: 'Which objective makes the total magnification bigger?',
           why: 'A bigger objective makes the image bigger: 10 × 40 = 400× instead of 10 × 4 = 40×.',
         },
         {
