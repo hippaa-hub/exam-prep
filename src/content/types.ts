@@ -336,6 +336,8 @@ export interface PlanDay {
   mock?: string;
   /** Practice only: no lessons are added for topics owed from earlier days (Jenia, 25 Nov). */
   practiceOnly?: boolean;
+  /** A free day: no tasks at all (journey packs). */
+  rest?: boolean;
 }
 
 export interface Pack {
@@ -398,6 +400,10 @@ export interface Pack {
   journey?: boolean;
   /** How many Yesterday's clues on a normal day and on a mock day (default 10 and 12). A pack with many things to know needs more. */
   clues?: { day: number; mock: number };
+  /** Each day's lesson comes first, before Yesterday's clues (journey packs). */
+  lessonFirst?: boolean;
+  /** Questions and answers to read on a free day (`rest`): the teacher's own questions, no test. */
+  review?: { title: string; intro: string; items: { q: string; a: string }[] };
 }
 
 /** Which practice game an item belongs to. */

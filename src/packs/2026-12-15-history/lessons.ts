@@ -33,11 +33,16 @@ const dmanisi: Lesson = {
       ['They are the oldest early humans found outside Africa.', 'So early humans left Africa and reached the Caucasus.'],
     ], ['Why is Dmanisi important for the whole world?', ['Oldest early humans outside Africa', 'First wine in the world', 'First Greek town'], 0,
       'They are the oldest early humans found outside Africa.'], 'About 1.8 million years old. Oldest early humans outside Africa.'),
-    card('h-d-erectus', '🚶', 'Who were they?', 'Scientists gave these early humans a name.', 'h-art-hominin', [
+    card('h-d-erectus', '🚶', 'Who were they?', 'Scientists gave these early humans a name. Look at the museum label.', 'g-skull-label', [
       ['Scientists call them Homo erectus.', 'Some use the name Homo georgicus.'],
       ['They had small brains.', 'Smaller than ours.'],
       ['They walked on two legs.', 'Like us.'],
     ], ['What do scientists call them?', ['Homo erectus', 'Argonauts', 'Eristavis'], 0, 'Homo erectus (some say Homo georgicus).'], 'Homo erectus: small brains, two legs.'),
+    card('h-d-face', '🔍', 'Look closely', 'This is a real early human skull from Dmanisi, in a museum.', 'g-skull-face', [
+      ['Look at the face: big eye holes, a strong brow, big teeth.', 'Look first, then read.'],
+      ['It is about 1.8 million years old.', 'One of the oldest early humans outside Africa.'],
+    ], ['How old is this skull?', ['About 1.8 million years', 'About 8,000 years', 'About 1,300 years'], 0,
+      'About 1.8 million years old.'], 'Look first, then read.'),
     card('h-d-skulls', '💀', 'Five skulls', 'How many skulls? And which one is special?', 'h-art-five-skulls', [
       ['Five skulls were found.', 'Count them: one, two, three, four, five.'],
       ['Skull 5 is the most complete human skull of that age in the world.', 'Complete = nothing is missing.'],
@@ -74,12 +79,17 @@ const farmers: Lesson = {
       ['They had stone and bone tools, and pottery.', 'No metal yet.'],
     ], ['What were their houses like?', ['Round, made of mud bricks', 'Cut into rock', 'Square stone castles'], 0,
       'Round houses made of mud bricks.'], 'Shulaveri-Shomu: Kvemo Kartli, 6000 BC, round mud-brick houses.'),
-    card('h-n-wine', '🍇', 'The oldest wine in Georgia', 'What was inside the old jars?', 'g-jar', [
+    card('h-n-wine', '🍇', 'The oldest wine in Georgia', 'What was inside the old jars? Look at the bunches of grapes on this jar.', 'g-jar-grapes', [
       ['Pottery jars with grape remains were found.', 'Remains = what is left after a long time.'],
       ['They show the earliest wine-making in Georgia.', 'About 8,000 years ago!'],
       ['Some jars are decorated with bunches of grapes.', 'Look at the picture: bunches near the top.'],
     ], ['What do the grape remains show?', ['The earliest wine-making in Georgia', 'Trade with Greece', 'A king\'s grave'], 0,
       'The earliest wine-making in Georgia, about 8,000 years ago.'], 'Grape remains in jars = the earliest wine-making in Georgia.'),
+    card('h-n-pieces', '🧩', 'Pieces of jars', 'Archaeologists often find only pieces of old jars.', 'g-jar-pieces', [
+      ['These are pieces of pottery jars.', 'Pottery = things made of clay.'],
+      ['Grape remains were found in jars like these.', 'This is the evidence for the oldest wine-making in Georgia.'],
+    ], ['What was found in the jars?', ['Grape remains', 'Gold coins', 'Bronze tools'], 0, 'Grape remains: evidence of wine-making.'],
+      'Pottery jars + grape remains = the oldest wine-making.'),
     card('h-n-jar', '🏺', 'Artifact: the Shulaveri-Shomu jar', 'For every artifact ask: What is it? Where and when? What does it tell us?', 'g-jar', [
       ['What and when? A pottery jar, about 6000 BC.', 'Made by the first farmers.'],
       ['Remains of grape wine were found in jars.', 'That is the evidence.'],
@@ -112,6 +122,12 @@ const bronze: Lesson = {
       ['They show that society had rich leaders and believed in life after death.', 'Why else put treasure in a grave?'],
     ], ['What can kurgans tell us?', ['Rich leaders and belief in life after death', 'Everyone was equal', 'People lived in caves'], 0,
       'Rich leaders and belief in life after death.'], 'Kurgan = burial mound → rich leaders, life after death.'),
+    card('h-b-time', '⏳', 'The timeline so far', 'Put our first three stops in order.', 'h-art-ages', [
+      ['About 1.8 million years ago: early humans live at Dmanisi.', 'The oldest.'],
+      ['About 6000 BC: Shulaveri-Shomu farming villages.', 'Next.'],
+      ['About 3500–1500 BC: the Bronze Age.', 'Kvatskhelebi, bronze tools, Trialeti kurgans.'],
+    ], ['Which came first?', ['Dmanisi', 'Shulaveri-Shomu', 'The Bronze Age'], 0, 'Dmanisi is the oldest: about 1.8 million years ago.'],
+      'Dmanisi → Shulaveri-Shomu → Bronze Age.'),
     card('h-b-cup', '🏆', 'Artifact: the Trialeti gold cup', 'What is it? Where and when? What does it tell us?', 'g-cup', [
       ['Middle Bronze Age, found in a kurgan.', 'Where and when.'],
       ['Gold with coloured stones.', 'What it is made of.'],
@@ -126,7 +142,7 @@ const colchis: Lesson = {
   title: 'Colchis: land, myth and the Greeks',
   blurb: 'A rich kingdom by the sea, a famous myth, and Greek traders.',
   cards: [
-    card('h-c-land', '🌊', 'The kingdom of Colchis', 'Now we go west, to the sea.', 'h-rioni', [
+    card('h-c-land', '🌊', 'The kingdom of Colchis', 'Now we go west, to the sea. This is the guide\'s map: green is Colchis.', 'g-map-colchis', [
       ['Colchis was a kingdom in western Georgia on the Black Sea coast.', 'West = left on the map.'],
       ['Its main river was the Phasis (Rioni).', 'Two names, one river.'],
       ['Colchis was rich in gold, iron, wood and linen.', 'Linen is cloth.'],
@@ -153,6 +169,13 @@ const colchis: Lesson = {
       ['Greek amphorae were brought by Greek traders.', 'They prove trade between Greeks and Colchians.'],
     ], ['What did Colchis sell?', ['Wood, linen, honey, wax', 'Wine and olive oil', 'Pottery and jewellery'], 0,
       'Colchis sold wood, linen, honey and wax.'], 'Sold: wood, linen, honey, wax. Bought: wine, oil, pottery, jewellery.'),
+    card('h-c-steps', '🔎', 'How to answer source questions', 'Today you meet your first written source. Use four steps.', 'h-art-inscription', [
+      ['Content: what does the source say? Use words from it.', 'Quote it.'],
+      ['Origin: who made it, and when? From the time (primary) or written later (secondary)?', 'Look at the label above the source.'],
+      ['Reliability: was the author there? Did he hear stories? Could he be one-sided?', 'Can we trust it?'],
+      ['Open questions: give your answer, then prove it with 2 pieces of evidence.', 'A fact, an artifact or a source.'],
+    ], ['Which step asks "Who made it, and when?"', ['Origin', 'Content', 'Reliability'], 0, 'Origin: who made it, and when.'],
+      'Content, Origin, Reliability, Open question.'),
     card('h-c-strabo', '📜', 'Source B: Strabo', 'A Greek geographer explains the myth.', 'h-art-fleece-river', [
       ['Strabo, "Geography", about AD 20.', 'Origin: who and when.'],
       ['In the land of the Svans, mountain streams carry down gold.', 'Content: what he says.'],
@@ -168,7 +191,7 @@ const persia: Lesson = {
   title: 'Colchis and the Persian Empire',
   blurb: 'The biggest power of the time, gifts, soldiers, and a big question.',
   cards: [
-    card('h-p-empire', '👑', 'The Persian Empire', 'A giant empire.', 'h-persepolis', [
+    card('h-p-empire', '👑', 'The Persian Empire', 'A giant empire. On the guide\'s map it is in the south.', 'g-map-persia', [
       ['The Achaemenid Persian Empire was the biggest power of the time.', 'Remember the name: Achaemenid.'],
     ], ['What was the biggest power of the time?', ['The Achaemenid Persian Empire', 'Colchis', 'Kartli'], 0,
       'The Achaemenid Persian Empire.'], 'Achaemenid Persia = the biggest power.'),
@@ -183,6 +206,10 @@ const persia: Lesson = {
       ['Colchian soldiers marched in the army of King Xerxes against Greece (480 BC).', 'Xerxes was a Persian king.'],
       ['Persian-style gold and silver objects were found at Vani and Sairkhe.', 'Persian style = made like in Persia.'],
     ], ['In whose army did Colchians march?', ['King Xerxes', 'Pompey', 'Pharnavaz'], 0, 'King Xerxes of Persia, 480 BC.'], 'Xerxes 480 BC. Persian-style gold at Vani and Sairkhe.'),
+    card('h-p-time', '⏳', 'Dates to learn', 'Two dates from today.', 'g-map-persia', [
+      ['6th century BC: Greek colonies on the Black Sea coast of Colchis.', 'You met them yesterday.'],
+      ['5th century BC: Colchis sends gifts to Persia; Colchians in Xerxes\' army (480 BC).', 'Today.'],
+    ], ['When did Colchians march in Xerxes\' army?', ['480 BC', '65 BC', 'AD 75'], 0, '480 BC, in the 5th century BC.'], '6th century BC Greeks → 480 BC Xerxes.'),
     card('h-p-question', '❓', 'The big question', 'Historians do not agree, so we look at evidence.', 'h-phiale', [
       ['Was Colchis ruled by Persia?', 'Evidence: gifts every four years; soldiers in Xerxes\' army.'],
       ['Or a free neighbour that showed respect?', 'Evidence: no fixed tax; they set the gifts themselves.'],
@@ -197,7 +224,7 @@ const kartli: Lesson = {
   title: 'Pharnavaz and the Kingdom of Kartli',
   blurb: 'The first king of Kartli, and why we must check his story.',
   cards: [
-    card('h-k-king', '👑', 'The first king', 'Now we go east, to Kartli.', 'h-art-crown-king', [
+    card('h-k-king', '👑', 'The first king', 'Now we go east, to Kartli (Iberia). Find Mtskheta on the guide\'s map.', 'g-map-iberia', [
       ['Pharnavaz was the first king of Kartli (Iberia), in eastern Georgia, around 300 BC.', 'Kartli and Iberia are two names for one kingdom.'],
       ['He made Mtskheta his capital.', 'A capital is the main city.'],
       ['He put up the idol Armazi.', 'An idol is a statue of a god.'],
@@ -233,13 +260,17 @@ const rome: Lesson = {
       ['It proves the alliance between Kartli and Rome.', 'Kartli became a friend and ally of Rome.'],
     ], ['What does the Stele prove?', ['The alliance between Kartli and Rome', 'Trade with the Greeks', 'Farming'], 0,
       'The alliance between Kartli and Rome.'], 'Stele: AD 75, near Mtskheta → Kartli and Rome were allies.'),
-    card('h-r-source', '📜', 'Source C: the words on the stone', 'Read it like a historian.', 'h-stele', [
+    card('h-r-source', '📜', 'Source C: the words on the stone', 'Read it like a historian. These Greek letters are the inscription.', 'g-stele-text', [
       ['Emperor Vespasian, with Titus and Domitian, strengthened these walls…', 'Content: Rome made the walls stronger.'],
       ['…for Mithridates, king of the Iberians, son of King Pharasmanes…', 'The king of Kartli (Iberia).'],
       ['…"friend of Caesar and friend of the Romans".', 'This tells us Kartli and Rome were allies.'],
       ['It was made in AD 75, at the time.', 'From the time = a primary source.'],
     ], ['Source C is from the time. So it is…', ['A primary source', 'A secondary source', 'A myth'], 0,
       'From the time = primary.'], '"Friend of Caesar and friend of the Romans" = allies.'),
+    card('h-r-map', '🗺️', 'Kartli on the map', 'Find Mtskheta on the guide\'s map. The stele was found near it.', 'g-map-iberia', [
+      ['Mtskheta is in Iberia (Kartli), in the east.', 'Yellow on the guide\'s map.'],
+      ['The Stele of Vespasian was found near Mtskheta.', 'It proves Kartli and Rome were allies.'],
+    ], ['Where was the Stele of Vespasian found?', ['Near Mtskheta', 'In Vani', 'In Rome'], 0, 'Near Mtskheta.'], 'Stele → near Mtskheta → Kartli and Rome allies.'),
     card('h-r-why', '🏔️', 'Why did Rome care?', 'Four reasons to learn.', 'h-darial', [
       ['Mountain passes like Darial, to stop attacks from the north.', 'A pass is a way through mountains.'],
       ['Kartli as a buffer state between Rome and Parthia.', 'A buffer state sits between two rivals.'],

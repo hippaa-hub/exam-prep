@@ -976,3 +976,10 @@ textarea:focus { outline: none; border-color: var(--blue); }
 .learn-photo { width: 100%; max-height: 220px; object-fit: cover; border-radius: 14px; border: 2px solid var(--line); }
 .learned-gain { display: flex; gap: 14px; align-items: center; }
 .learned-gain h2 { color: var(--green-dark); }
+
+/* The free day's list of the teacher's questions and answers */
+.review-list h3 { margin: 6px 0 2px; font-size: 1.05rem; }
+.review-list ol { margin: 8px 0 0; padding-left: 0; list-style: none; display: grid; gap: 10px; }
+.review-list li { background: var(--card, #fff); border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.review-list li p { margin: 0 0 6px; line-height: 1.45; }
+.review-list li p:last-child { margin: 0; color: var(--ink-soft); }

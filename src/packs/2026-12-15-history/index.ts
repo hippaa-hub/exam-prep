@@ -45,10 +45,35 @@ export const pack: Pack = {
   examples,
   mocks,
   journey: true,
+  // Jenia (5 Dec): the lesson first, before any questions; and the last day before the test is free.
+  lessonFirst: true,
   // 49 things to know (science has 29), so a few more clues each day to keep them all fresh.
-  clues: { day: 14, mock: 16 },
+  clues: { day: 15, mock: 24 },
   adventure,
   lessons,
+  // Monday (the free day): the guide's "Practise these questions", word for word, with answers from the guide (Jenia, 5 Dec).
+  review: {
+    title: 'The guide\'s questions, with answers',
+    intro: 'These are the 8 "Practise these questions" from your Revision Guide. Read each question, say your answer, then read the answer.',
+    items: [
+      { q: '1. Why is Dmanisi important for the history of the whole world?',
+        a: 'Archaeologists found skulls and bones about 1.8 million years old. They are the oldest early humans found outside Africa. They show that early humans left Africa and reached the Caucasus.' },
+      { q: '2. Name two changes of the Neolithic Revolution. Give an example from Shulaveri-Shomu.',
+        a: 'People started farming and keeping animals, making pottery and living in one place. At Shulaveri-Shomu (Kvemo Kartli, about 6000 BC) they lived in round houses made of mud bricks, and pottery jars with grape remains show the earliest wine-making in Georgia.' },
+      { q: '3. Why were bronze tools better than stone tools? What can kurgans tell us?',
+        a: 'Bronze = copper + tin. Bronze tools and weapons were harder than stone ones. Kurgans are big burial mounds: rich kurgans in Trialeti had gold and silver objects, so they show rich leaders and a belief in life after death.' },
+      { q: '4. What did Colchis sell to the Greeks, and what did it buy?',
+        a: 'Colchis sold wood, linen, honey and wax. It bought wine, olive oil (in amphorae), pottery and jewellery.' },
+      { q: '5. Was Colchis ruled by Persia? Give one piece of evidence for each side.',
+        a: 'Ruled: Herodotus says the Colchians sent gifts to Persia every four years (100 boys and 100 girls), and Colchian soldiers marched in Xerxes\' army (480 BC). Free neighbour: Source A says they did not pay a fixed tax and set their gifts themselves.' },
+      { q: '6. How does Strabo explain the Golden Fleece myth?',
+        a: 'In the land of the Svans, mountain streams carry down gold. People catch the gold with troughs full of holes and with fleecy sheepskins. Strabo says this is where the story of the golden fleece comes from. He writes "it is said", so he heard stories.' },
+      { q: '7. Why should historians be careful with the story of Pharnavaz?',
+        a: 'His story comes from Leonti Mroveli ("The Life of the Kings", 11th century), written about 1,300 years later. So it is partly a legend (for example, that he created the Georgian script) and we must check it carefully.' },
+      { q: '8. What does "friend of Caesar and friend of the Romans" tell us? Why did Rome want this friendship?',
+        a: 'It tells us Kartli became a friend and ally of Rome (Stele of Vespasian, AD 75). Rome wanted mountain passes like Darial (to stop attacks from the north), Kartli as a buffer state between Rome and Parthia, trade routes and natural riches.' },
+    ],
+  },
   plan: [
     { day: -10, label: 'Learn about Dmanisi, then The First Travellers', topics: ['D'], extras: [{ kind: 'play', world: 'dmanisi', title: 'The First Travellers' }] },
     { day: -9, label: 'Learn about the first farmers, then their village', topics: ['N'], extras: [{ kind: 'play', world: 'farmers', title: 'First Farmers\' Village' }] },
@@ -58,8 +83,8 @@ export const pack: Pack = {
     { day: -5, label: 'Learn about Pharnavaz, then The First King', topics: ['K'], extras: [{ kind: 'play', world: 'kartli', title: 'The First King' }] },
     { day: -4, label: 'Learn about Rome, then The Eagle and the Gate', topics: ['R'], extras: [{ kind: 'play', world: 'rome', title: 'The Eagle and the Gate' }] },
     { day: -3, label: 'The map, the timeline and source questions: the Map & Time Quest', topics: ['MAP', 'Q'], extras: [{ kind: 'play', world: 'quest', title: 'Map & Time Quest' }] },
-    { day: -2, label: 'Final mission 1: a mock test', mock: 'mock-1' },
-    { day: -1, label: 'Final mission 2: a mock test', mock: 'mock-2' },
+    { day: -2, label: 'Final mission: a mock test', mock: 'mock-1' },
+    { day: -1, label: 'Free day: read the guide\'s questions and answers', rest: true },
   ],
   examTips: [
     {

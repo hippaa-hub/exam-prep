@@ -138,7 +138,11 @@ export function Home({
   const topicName = (id: string) => pack.topics.find((t) => t.id === id)?.short ?? id;
   const all = itemsOf(pack);
   const things = conceptsOf(all).length;
-  const lola = lolaSays(plan, tasks, finished, name);
+  // A free day in the plan (History, Jenia 5 Dec): no tasks, just rest.
+  const restDay = !!pack.journey && plan.phase !== 'exam-day' && !!pack.plan.find((d) => d.day === -plan.daysToGo)?.rest;
+  const lola = restDay
+    ? { text: pack.review ? `Free day today, ${name}! Just read the guide's questions and answers below, slowly. Tomorrow morning: a three-minute warm-up, then the test.` : `Free day today, ${name}! Rest. Tomorrow morning: a three-minute warm-up, then the test. You can do it!`, mood: 'cheer' as Mood }
+    : lolaSays(plan, tasks, finished, name);
   const next = nextTask(tasks);
   const doneCount = tasks.filter((t) => t.done).length;
 
@@ -223,7 +227,7 @@ export function Home({
           <p className="track-note">
             <strong className={onTrack ? 'track-ok' : 'track-warn'}>{onTrack ? 'On track' : 'Catching up'}</strong>
             {' '}
-            {trackText(plan, ceiling, leftToday, notFull, plan.phase === 'exam-day' && finished)}
+            {restDay ? 'A free day: no tasks, just reading. The warm-up on exam morning adds the last part of your ring.' : trackText(plan, ceiling, leftToday, notFull, plan.phase === 'exam-day' && finished)}
           </p>
         )}
       </section>
@@ -239,6 +243,20 @@ export function Home({
           {tasks.length > 0 && <span className="count-chip">{doneCount} of {tasks.length} done</span>}
         </div>
         <h2 id="today-h">{plan.label}</h2>
+        {restDay && pack.review && (
+          <div className="review-list">
+            <h3>{pack.review.title}</h3>
+            <p className="muted small">{pack.review.intro}</p>
+            <ol>
+              {pack.review.items.map((r) => (
+                <li key={r.q}>
+                  <p><strong>{r.q}</strong></p>
+                  <p>{r.a}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
         {plan.catchUp.length > 0 && (
           <ul className="chip-list">
             {plan.topics.map((t) => (

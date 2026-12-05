@@ -104,6 +104,9 @@ export function journeyTasks(pack: Pack, plan: TodayPlan, sessions: readonly Ses
   const mock = mockToday(pack, today);
   const title = (id: string) => pack.adventure?.worlds.find((w) => w.id === id)?.title ?? id;
   const tasks: Task[] = [];
+  const off = -daysBetween(today, pack.date);
+  // A free day in the plan (Jenia, 5 Dec, History: "last day free"): nothing to do.
+  if (pack.plan.find((d) => d.day === off)?.rest) return [];
 
   const clues = did(CLUES_TASK) ? 1 : cluesAvailable(pack, progress, today, cluesSize(pack, !!mock));
   if (clues > 0) {
@@ -115,13 +118,14 @@ export function journeyTasks(pack: Pack, plan: TodayPlan, sessions: readonly Ses
     });
   }
 
-  const off = -daysBetween(today, pack.date);
+  // With `lessonFirst` (Jenia, 5 Dec, History: "a lesson first, before questions") today's lessons go above the clues.
+  const firstLearn = pack.lessonFirst ? 0 : tasks.length;
   // She learns the material first, then plays it (Jenia, 28 Nov): the world's lesson comes right before the world.
   const learnedBefore = (w: string) => sessions.some((s) => s.date < today && s.task === learnTaskId(w));
   for (const w of worlds) {
     const lesson = pack.lessons?.find((l) => l.topic === w);
     if (lesson && !learnedBefore(w)) {
-      tasks.push({
+      tasks.splice(pack.lessonFirst ? firstLearn + tasks.slice(firstLearn).filter((t) => t.kind === 'learn').length : tasks.length, 0, {
         id: learnTaskId(w), kind: 'learn', topic: w, title: `Learn: ${lesson.title}`,
         detail: did(learnTaskId(w)) ? 'Done' : `${lesson.cards.length} short cards · about ${Math.round(lesson.cards.length * 1.2)} min`,
         tip: `First learn it. ${lesson.blurb} Tap "Next step" to see each idea, then answer the quick check.`,
@@ -173,6 +177,8 @@ export function journeyLabel(pack: Pack, sessions: readonly SessionRecord[], tod
   const mock = mockToday(pack, today);
   const worlds = worldsDue(pack, sessions, today);
   const title = (id: string) => pack.adventure?.worlds.find((w) => w.id === id)?.title ?? id;
+  const restDay = pack.plan.find((d) => d.day === -daysBetween(today, pack.date));
+  if (restDay?.rest) return restDay.label;
   if (mock) return worlds.length ? `Catch up on ${worlds.map(title).join(' and ')}, then the final mission` : 'Final mission: a mock test like the real one';
   if (worlds.length) return worlds.map(title).join(', then ');
   return 'Your journey for today';
