@@ -19,9 +19,11 @@ describe.each(packs.filter((p) => p.adventure).map((p) => [p.id, p] as const))('
   const all: Challenge[] = adv.worlds.flatMap(challengesOf);
   const concepts = new Set(conceptsOf(itemsOf(pack)));
 
-  it('has six worlds, each with three levels and a picture', () => {
-    expect(adv.worlds).toHaveLength(6);
-    expect(new Set(adv.worlds.map((w) => w.id)).size).toBe(6);
+  it('has six to eight worlds, each with three levels and a picture', () => {
+    // Science has six; History of Georgia has eight (seven topics and the Map & Time Quest).
+    expect(adv.worlds.length).toBeGreaterThanOrEqual(6);
+    expect(adv.worlds.length).toBeLessThanOrEqual(8);
+    expect(new Set(adv.worlds.map((w) => w.id)).size).toBe(adv.worlds.length);
     for (const w of adv.worlds) {
       expect(w.levels.map((l) => l.stage), w.id).toEqual([1, 2, 3]);
       expect(img(w.img), w.img).toBe(true);

@@ -5,7 +5,7 @@ import { challengesOf } from '../content/adventure';
 import { conceptOf, conceptsOf, itemsOf, type Pack } from '../content/types';
 import { packs } from '../packs';
 import { addDays } from './dates';
-import { buildCluesSession, buildExplainSession, CLUES_SIZE, CLUES_SIZE_MOCK, journeyTasks, mockToday } from './journey';
+import { buildCluesSession, buildExplainSession, cluesSize, journeyTasks, mockToday } from './journey';
 import { isSprint, occasionFor, planFor, type SessionRecord } from './plan';
 import { applyAnswer, packReadiness, type ProgressMap } from './progress';
 import { packRing } from './ring';
@@ -39,7 +39,7 @@ function simulate(pack: Pack, firstDay: number, accuracy: number, seed: number) 
     } else {
       for (const task of journeyTasks(pack, plan, sessions, today, progress)) {
         if (task.kind === 'clues') {
-          const ids = buildCluesSession(pack, progress, today, mockToday(pack, today) ? CLUES_SIZE_MOCK : CLUES_SIZE, rng);
+          const ids = buildCluesSession(pack, progress, today, cluesSize(pack, !!mockToday(pack, today)), rng);
           ids.forEach((id) => answer(conceptOf(byId.get(id)!), id));
           done(task.id, ids.length);
         } else if (task.kind === 'learn') {
@@ -96,7 +96,8 @@ describe.each(packs.filter((p) => p.journey).map((p) => [p.id, p] as const))('th
   it('has a lesson before every world except the review world, and each world on one day', () => {
     const worlds = pack.adventure!.worlds.map((w) => w.id);
     const withLesson = (pack.lessons ?? []).map((l) => l.topic);
-    expect(worlds.filter((w) => !withLesson.includes(w))).toEqual(['detective']);
+    // Science's Biology Detective is a review world without a lesson; every other world has one.
+    expect(worlds.filter((w) => !withLesson.includes(w) && w !== 'detective')).toEqual([]);
     for (const l of pack.lessons ?? []) for (const c of l.cards) {
       expect(c.tap, c.id).toBeTruthy();
       expect(c.tap!.options[c.tap!.answer], c.id).toBeTruthy();

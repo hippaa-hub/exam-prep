@@ -275,7 +275,7 @@ function TapView({ ch, parts, onResult }: Props<TapChallenge>) {
   };
   return (
     <div className="diagram-box">
-      <DiagramView diagram={ch.diagram} onTap={tap} mark={mark} label="Tap a part of the drawing" />
+      <DiagramView diagram={ch.diagram} onTap={tap} mark={mark} among={ch.among} label={ch.diagram === 'georgia-map' ? 'Tap the place on the map' : 'Tap a part of the drawing'} />
     </div>
   );
 }

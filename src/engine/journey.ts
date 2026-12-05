@@ -19,6 +19,8 @@ export const EXPLAIN_TASK = 'explain';
 /** Yesterday's clues: how many quick questions, on a normal day and on a mock-test day. */
 export const CLUES_SIZE = 10;
 export const CLUES_SIZE_MOCK = 12;
+/** Today's number of clues for this pack. */
+export const cluesSize = (pack: Pack, mock: boolean) => (mock ? pack.clues?.mock ?? CLUES_SIZE_MOCK : pack.clues?.day ?? CLUES_SIZE);
 /** Explain it like the test: how many written answers. */
 export const EXPLAIN_SIZE = 3;
 /** The bonus round: optional, after the day's tasks. It never counts as one of the day's tasks. */
@@ -103,7 +105,7 @@ export function journeyTasks(pack: Pack, plan: TodayPlan, sessions: readonly Ses
   const title = (id: string) => pack.adventure?.worlds.find((w) => w.id === id)?.title ?? id;
   const tasks: Task[] = [];
 
-  const clues = did(CLUES_TASK) ? 1 : cluesAvailable(pack, progress, today, mock ? CLUES_SIZE_MOCK : CLUES_SIZE);
+  const clues = did(CLUES_TASK) ? 1 : cluesAvailable(pack, progress, today, cluesSize(pack, !!mock));
   if (clues > 0) {
     tasks.push({
       id: CLUES_TASK, kind: 'clues', title: mock ? 'Warm-up: clues from all week' : 'Yesterday\'s clues',

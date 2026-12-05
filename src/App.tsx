@@ -37,7 +37,7 @@ import { TableScreen } from './ui/TableScreen';
 import { WorldScreen } from './ui/adventure/WorldScreen';
 import { GamesTab } from './ui/adventure/GamesTab';
 import { playTaskId } from './content/adventure';
-import { BONUS_TASK, bonusConcepts, buildBonusSession, buildCluesSession, buildExplainSession, journeyCeiling, CLUES_SIZE, CLUES_SIZE_MOCK, CLUES_TASK, EXPLAIN_TASK, journeyLabel, journeyTasks, mockToday, worldsDue } from './engine/journey';
+import { BONUS_TASK, bonusConcepts, buildBonusSession, buildCluesSession, buildExplainSession, journeyCeiling, cluesSize, CLUES_TASK, EXPLAIN_TASK, journeyLabel, journeyTasks, mockToday, worldsDue } from './engine/journey';
 
 export interface SessionSpec {
   kind: SessionKind;
@@ -402,7 +402,7 @@ export function App({ store = idbStore, packs = allPacks, now = () => new Date()
   };
   /** Yesterday's clues: quick questions about earlier days, mistakes first. A longer set on a mock-test day. */
   const startClues = () => {
-    const ids = buildCluesSession(pack, currentSave().progress, today, mockToday(pack, today) ? CLUES_SIZE_MOCK : CLUES_SIZE);
+    const ids = buildCluesSession(pack, currentSave().progress, today, cluesSize(pack, !!mockToday(pack, today)));
     if (ids.length > 0) open({ kind: 'practice', title: "Yesterday's clues", topics: [], ids, task: CLUES_TASK, guided: true });
   };
   /** The optional bonus round: quick questions on what she has met and not yet got right today. */

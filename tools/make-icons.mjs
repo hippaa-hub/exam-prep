@@ -7,6 +7,7 @@ import { writeFileSync } from 'node:fs';
 const VIOLET = [0x5b, 0x5b, 0xd6];
 const ORANGE = [0xff, 0x8a, 0x00];
 const GREEN = [0x1f, 0x9d, 0x55]; // exam-prepSCI, the science app
+const TERRA = [0xb5, 0x65, 0x1d]; // exam-prepHIS, the History of Georgia app
 const RING = [0xff, 0xff, 0xff];
 
 const crcTable = (() => {
@@ -94,4 +95,6 @@ for (const [name, size] of [['icon-192.png', 192], ['icon-512.png', 512], ['appl
   console.log('wrote public/maths-' + name);
   writeFileSync(new URL(`../public/science-${name}`, import.meta.url), png(size, GREEN));
   console.log('wrote public/science-' + name);
+  writeFileSync(new URL(`../public/history-${name}`, import.meta.url), png(size, TERRA));
+  console.log('wrote public/history-' + name);
 }

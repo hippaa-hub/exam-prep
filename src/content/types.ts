@@ -396,6 +396,8 @@ export interface Pack {
    * Only those tasks are shown: no optional practice anywhere (Jenia, 28 Nov).
    */
   journey?: boolean;
+  /** How many Yesterday's clues on a normal day and on a mock day (default 10 and 12). A pack with many things to know needs more. */
+  clues?: { day: number; mock: number };
 }
 
 /** Which practice game an item belongs to. */

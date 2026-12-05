@@ -5,12 +5,14 @@
 // (turned off for people who ask for less motion).
 import type { ReactNode } from 'react';
 import type { Diagram } from '../../content/adventure';
+import { MapDiagram, MAP_SPOTS, MAP_VIEWBOX } from './mapDiagram';
 
 type Spot = { x: number; y: number };
 type Hot = { cx: number; cy: number; rx: number; ry: number };
 
 /** Where the number marker for each part sits (beside the part, so the part stays visible). */
 export const SPOTS: Record<Diagram, Record<string, Spot>> = {
+  'georgia-map': MAP_SPOTS, // the map draws its own markers (mapDiagram.tsx)
   'animal-cell': {
     // Each marker touches its own part and no other: not on the membrane line, not on a ribosome.
     membrane: { x: 22, y: 112 }, cytoplasm: { x: 150, y: 180 }, nucleus: { x: 126, y: 142 }, nucleolus: { x: 164, y: 128 },
@@ -30,6 +32,7 @@ export const SPOTS: Record<Diagram, Record<string, Spot>> = {
 
 /** The area of each part: for tapping, and for the green or orange ring after a tap. */
 const HOT: Record<Diagram, Record<string, Hot | Hot[]>> = {
+  'georgia-map': {},
   'animal-cell': {
     membrane: { cx: 160, cy: 110, rx: 138, ry: 94 }, cytoplasm: { cx: 160, cy: 110, rx: 120, ry: 78 },
     nucleus: { cx: 166, cy: 108, rx: 40, ry: 40 }, nucleolus: { cx: 158, cy: 102, rx: 13, ry: 13 },
@@ -52,7 +55,7 @@ const HOT: Record<Diagram, Record<string, Hot | Hot[]>> = {
 
 const hots = (diagram: Diagram, k: string): Hot[] => { const h = HOT[diagram][k]; return !h ? [] : Array.isArray(h) ? h : [h]; };
 
-export const VIEWBOX: Record<Diagram, string> = { 'animal-cell': '0 0 320 220', 'plant-cell': '0 0 320 220', microscope: '0 0 424 700' };
+export const VIEWBOX: Record<Diagram, string> = { 'animal-cell': '0 0 320 220', 'plant-cell': '0 0 320 220', microscope: '0 0 424 700', 'georgia-map': MAP_VIEWBOX };
 
 interface Props {
   diagram: Diagram;
@@ -66,12 +69,15 @@ interface Props {
   mark?: Record<string, 'right' | 'wrong'>;
   /** The whole drawing is one drop target with this name (building a cell). */
   dropName?: string;
+  /** On the map: the things a tap can mean. */
+  among?: readonly string[];
   label: string;
 }
 
 const art = (name: string) => `./art/${name}.webp`;
 
-export function DiagramView({ diagram, show, onTap, markers, mark, dropName, label }: Props) {
+export function DiagramView({ diagram, show, onTap, markers, mark, dropName, among, label }: Props) {
+  if (diagram === 'georgia-map') return <MapDiagram onTap={onTap} among={among} markers={markers} mark={mark} label={label} />;
   const has = (k: string) => !show || show.has(k);
   const part = (k: string, node: ReactNode) => has(k) && (
     <g key={k} data-part={k} className={`part${onTap ? ' tappable' : ''}${show ? ' arrive' : ''}`}

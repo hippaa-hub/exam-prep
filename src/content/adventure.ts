@@ -9,7 +9,8 @@ export type Stage = 1 | 2 | 3;
 /** Parts the app can draw. Cell parts on the cell drawings, microscope parts on the microscope. */
 export type CellPart = 'membrane' | 'cytoplasm' | 'nucleus' | 'nucleolus' | 'mitochondria' | 'ribosomes' | 'wall' | 'chloroplasts' | 'vacuole';
 export type ScopePart = 'eyepiece' | 'nosepiece' | 'objectives' | 'stage' | 'clips' | 'coarse' | 'fine' | 'light';
-export type Diagram = 'animal-cell' | 'plant-cell' | 'microscope';
+/** 'georgia-map': a blank map of ancient Georgia (History of Georgia), parts as in ui/adventure/mapDiagram.tsx. */
+export type Diagram = 'animal-cell' | 'plant-cell' | 'microscope' | 'georgia-map';
 
 interface Base {
   id: string;
@@ -58,6 +59,8 @@ export interface TapChallenge extends Base {
   answer: string;
   /** Why a wrong part is wrong. Parts not listed get their own job from the world's part list. */
   whyNot?: Record<string, string>;
+  /** On the map: the things a tap can mean (the nearest of them is taken). Left out: the seven places. */
+  among?: string[];
 }
 
 /** Build a cell: drag parts into it. Parts that do not belong bounce out with the reason. */
