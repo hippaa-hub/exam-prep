@@ -93,9 +93,9 @@ export const c4: Topic = {
       'The liver is very active, so its cells need a lot of energy',
       ['It needs to photosynthesise', 'It has no nucleus', 'It stores a lot of water'],
       'The liver works very hard. Its cells need a lot of energy. So one liver cell can have up to 100,000 mitochondria.'),
-    choice('c4-mito-which', 'Which organelle is called the "powerhouse of the cell"?', 'Mitochondria',
+    choice('c4-mito-which', 'Which organelle is the site of cellular respiration and makes the cell\'s energy?', 'Mitochondria',
       ['Nucleus', 'Ribosomes', 'Vacuole'],
-      'Mitochondria make the cell\'s energy by respiration. That is why they are called the powerhouse of the cell.'),
+      'Mitochondria are the site of cellular respiration. They generate (make) the cell\'s energy.'),
 
     // Cell wall
     term('c4-wall-term', 'Cell wall',

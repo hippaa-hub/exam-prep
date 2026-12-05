@@ -1,6 +1,6 @@
 // C2: How do we see cells? From the deck "How Do We See Cells?" (6 slides): the history of the microscope,
-// total magnification, and plant vs animal cells under the microscope. The parts of the microscope (how it is built)
-// were removed at Jenia's request (5 Dec).
+// and plant vs animal cells under the microscope. The parts of the microscope (how it is built) were removed at
+// Jenia's request (5 Dec), and total magnification too: the decks attached to the test never show that calculation.
 import { cell, choice, order, pair, tableRow, withConcepts } from '../../content/build';
 import type { Topic } from '../../content/types';
 
@@ -72,16 +72,6 @@ export const c2: Topic = {
       'Leeuwenhoek sees living "animalcules" (1670)',
     ], 'First ancient lenses. Then Janssen 1590, Hooke 1665, Leeuwenhoek 1670.'),
 
-    // Total magnification
-    choice('c2-formula', 'How do you work out the total magnification of a compound microscope?',
-      'Eyepiece × objective', ['Eyepiece + objective', 'Objective − eyepiece', 'Eyepiece ÷ objective'],
-      'Total magnification = eyepiece × objective. For example 10 × 40 = 400×.'),
-    choice('c2-total-40', 'The eyepiece is 10× and the objective lens is 40×. What is the total magnification?',
-      '400×', ['50×', '4×', '30×'], '10 × 40 = 400. The total magnification is 400×.'),
-    choice('c2-total-4', 'The eyepiece is 10× and the objective lens is 4×. What is the total magnification?',
-      '40×', ['14×', '400×', '6×'], '10 × 4 = 40. The total magnification is 40×.'),
-    choice('c2-biggest', 'The eyepiece is 10×. Which objective lens makes the cells look biggest?',
-      '40×', ['4×', '10×'], '10 × 40 = 400×. That is the biggest total. 10 × 4 = 40× is the smallest.'),
 
     // Plant vs animal under the microscope
     pair('c2-pa-1', 'Box-like cells in a neat grid (rows).', PA, 'Plant cell', 'Plant cells have a rigid (stiff), box-like shape.'),
@@ -99,7 +89,6 @@ export const c2: Topic = {
     ['c2-janssen', /^c2-janssen-/],
     ['c2-hooke', /^c2-(hooke-|hl-)/],
     ['c2-leeuwenhoek', /^c2-(leeu-|timeline)/],
-    ['c2-magnification', /^c2-(formula|total-|biggest)/],
     ['c2-plant-animal', /^c2-(pa-|tbl-(plant|animal))/],
   ]),
 };

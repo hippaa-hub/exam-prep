@@ -52,12 +52,6 @@ export const written: Record<string, ShortItem[]> = {
       idea('He was the first to see living bacteria, yeast and blood cells', 'first', 'living', 'bacteria', 'yeast', 'blood', 'alive'),
       idea('He called them "animalcules", tiny animals', 'animalcule', 'tiny animal', 'small animal'),
     ], 'Around 1670 Antonie van Leeuwenhoek built high-precision lenses up to 200×. He was the first human to observe living bacteria, yeast and blood cells. He was surprised by the swimming life in water drops. He nicknamed the living single cells "animalcules", tiny animals.'),
-    short('w-magnification', 'c2-magnification', 'Describe how to work out the total magnification of a microscope. Use an example.', [
-      idea('Multiply the two magnifications', 'multipl', 'times', 'x'),
-      idea('The eyepiece (ocular lens)', 'eyepiece', 'ocular'),
-      idea('The objective lens', 'objective'),
-      idea('An example, such as 10 × 40 = 400×', '400', '100', '40'),
-    ], 'Total magnification = eyepiece × objective. You multiply the magnification of the ocular lens by the magnification of the objective lens. For example, a 10× eyepiece with the 40× objective gives 10 × 40 = 400×.', 3),
     short('w-compare-cells', 'c2-plant-animal', 'Compare plant and animal cells as seen under the microscope. Give three differences.', [
       idea('Shape: plant cells box-like and rigid (stiff), animal cells rounded or irregular', 'box', 'rectang', 'rigid', 'round', 'irregular', 'shape', 'stiff'),
       idea('Outer layer: plant cells have a thick cell wall, animal cells only a membrane', 'wall', 'membrane'),

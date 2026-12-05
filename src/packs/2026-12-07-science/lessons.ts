@@ -45,13 +45,13 @@ const build: Lesson = {
       'The nucleus is the control centre. The DNA is inside it.'], 'Membrane outside, cytoplasm inside, nucleus in charge, mitochondria for energy.'),
     card('b-tiny', '🔵', 'Two tiny helpers', 'Two more parts are very small.', 'c3-ribosomes', [
       ['The nucleolus is inside the nucleus.', 'It makes ribosomes.'],
-      ['Ribosomes are tiny dots in the cytoplasm.', 'They make proteins.'],
+      ['Ribosomes are tiny organelles.', 'They make proteins.'],
     ], ['What do ribosomes make?', ['Proteins', 'DNA', 'Energy'], 0, 'Ribosomes make proteins. The nucleolus makes the ribosomes.'],
     'Nucleolus → makes ribosomes → ribosomes make proteins.'),
     card('b-plant', '🌿', 'Plant cells have three extra parts', 'A plant cell has everything an animal cell has. It also has three more parts.', 'c3-plant-cell', [
       ['1. A cell wall', 'A tough layer around the outside.'],
       ['2. Chloroplasts', 'Small green parts.'],
-      ['3. A large permanent vacuole', 'A big bag of liquid in the middle.'],
+      ['3. A large permanent vacuole', 'A sac full of liquid (cell sap).'],
       ['Animal cells do not have these three parts.', 'This is the easiest way to tell plant and animal cells apart.'],
     ], ['Which part is only in plant cells?', ['Chloroplasts', 'Nucleus', 'Mitochondria'], 0,
       'Chloroplasts are plant only. The nucleus and mitochondria are in both kinds of cell.'], 'Plant only: cell wall, chloroplasts, large permanent vacuole.'),
@@ -106,7 +106,7 @@ const factory: Lesson = {
     ], ['What colour is the nucleus on a stained slide?', ['Blue', 'Green', 'Red'], 0, 'The nucleus is stained blue so you can see it.'],
     'Nucleus: DNA, controls the cell, stained blue.'),
     card('f-nucleolus', '🔵', 'The nucleolus', 'A small part inside the nucleus.', 'c3-nucleus', [
-      ['The nucleolus is located inside the nucleus.', 'It is the dark spot in the nucleus.'],
+      ['The nucleolus is located inside the nucleus.', 'Look for it in the plant cell picture.'],
       ['It manufactures (makes) ribosomes.', 'Ribosomes are the organelles that make proteins.'],
     ], ['What does the nucleolus make?', ['Ribosomes', 'DNA', 'Cell sap'], 0, 'The nucleolus makes ribosomes. Ribosomes make proteins.'],
     'Nucleolus: inside the nucleus, makes ribosomes.'),
@@ -116,7 +116,7 @@ const factory: Lesson = {
       ['It contains dissolved chemicals for vital reactions.', 'Chemical reactions (changes) happen here.'],
     ], ['Where do the organelles float?', ['In the cytoplasm', 'In the cell wall', 'In the nucleus'], 0, 'The organelles are held in the jelly-like cytoplasm.'],
     'Cytoplasm: jelly-like, holds the organelles, reactions happen in it.'),
-    card('f-mito', '⚡', 'Mitochondria: the powerhouse', 'Mitochondria make the cell\'s energy.', 'c3-mitochondrion', [
+    card('f-mito', '⚡', 'Mitochondria: energy makers', 'Mitochondria make the cell\'s energy.', 'c3-mitochondrion', [
       ['Cellular respiration happens in the mitochondria.', 'Respiration releases energy from glucose.'],
       ['The inner membrane has deep folds, called cristae.', 'The folds give a very big surface area for the chemical reactions.'],
       ['Very active cells, like liver cells, can have up to 100,000 mitochondria.', 'A busy cell needs a lot of energy.'],
@@ -152,7 +152,6 @@ const membrane: Lesson = {
       ['Glucose: food fuel.', 'Cells use it to get energy.'],
       ['Oxygen.', 'Cells need it for respiration.'],
       ['Water as a solvent, fats for membranes, and minerals.', 'A solvent is a liquid that other things dissolve in.'],
-      ['The plant picture on the slide: a plant takes in light, carbon dioxide, water and minerals, and gives out oxygen.', 'That picture shows a whole plant, not one cell.'],
     ], ['What are fats needed for?', ['Building membranes', 'Making DNA', 'Seeing colours'], 0, 'Cells need fats for their membranes.'],
     'Cells need: glucose, oxygen, water, fats, minerals.'),
     card('m-waste', '🗑️', 'Waste must go out', 'Cells also make waste.', 'c3-respiration', [
@@ -162,7 +161,7 @@ const membrane: Lesson = {
       'Carbon dioxide is waste. Glucose and oxygen come in.'], 'Carbon dioxide = waste → out.'),
     card('m-resp', '🔥', 'Cellular respiration', 'This is how cells get energy.', 'c3-respiration', [
       ['Glucose + oxygen → carbon dioxide + water + energy', 'What goes in is before the arrow. What comes out is after it.'],
-      ['It happens in the mitochondria.', 'The mitochondria are the cell\'s powerhouse.'],
+      ['It happens in the mitochondria.', 'The mitochondria generate the cell\'s energy.'],
     ], ['What comes out of respiration?', ['Carbon dioxide, water and energy', 'Glucose and oxygen', 'Only glucose'], 0,
       'Glucose + oxygen → carbon dioxide + water + energy.'], 'Glucose + oxygen → carbon dioxide + water + energy.'),
   ],
@@ -196,11 +195,6 @@ const escape: Lesson = {
       ['He was surprised by the swimming life. He called the cells "animalcules".', 'Animalcules = tiny animals.'],
     ], ['What did Leeuwenhoek call the tiny living things?', ['Animalcules', 'Cellae', 'Organelles'], 0,
       'Animalcules means tiny animals.'], 'Leeuwenhoek 1670: 200×, living bacteria, "animalcules".'),
-    card('e-total', '✖️', 'Total magnification', 'How many times bigger is the cell?', 'c2-student-microscope', [
-      ['Total magnification = eyepiece × objective', 'You multiply the two lenses.'],
-      ['10 × 4 = 40×,   10 × 10 = 100×,   10 × 40 = 400×', 'The 40× objective makes cells look biggest.'],
-    ], ['Eyepiece 10×, objective 40×. Total?', ['400×', '50×', '4×'], 0, '10 × 40 = 400×. Multiply, never add.'],
-    'Total = eyepiece × objective.'),
     card('e-view', '🌱', 'Plant and animal cells under the microscope', 'They look very different.', 'c2-plant-animal-view', [
       ['Plant cells: a rigid, box-like shape, like a grid.', 'Rigid = stiff.'],
       ['Plant cells: a thick cell wall, and green chloroplasts.', 'You can see the wall and the green.'],
@@ -225,11 +219,11 @@ const hospital: Lesson = {
     card('h-form', '📐', 'Form meets function', 'A cell\'s shape matches its job.', 'c1-cell-shapes', [
       ['Form = structure: the shape and size of a cell.', 'Skin, heart, muscle and blood cells all look different.'],
       ['Function = the job of the cell.', 'How a cell is built controls how it works.'],
-      ['Specialised cells do one special job to keep the organism alive.', 'The slide shows nerve cells, blood cells, liver cells and heart muscle cells.'],
+      ['Specialised cells do one special job to keep the organism alive.', 'They work together to keep the organism alive.'],
     ], ['"Function" means…', ['The job of a cell', 'The shape of a cell', 'The size of a cell'], 0, 'Function = job. Form = shape and structure.'],
     'Form = shape. Function = job. The shape fits the job.'),
     card('h-model', '📦', 'The cardboard cell model', 'Your teacher showed a 3D cardboard cell.', 'c3-animal-cell', [
-      ['The outer boundary (edge) is the cell membrane.', 'It holds the cell together and controls what goes in and out.'],
+      ['The outer boundary (edge) is the cell membrane.', 'What structural role does it play? It surrounds the cell.'],
       ['The control centre with the instructions is the nucleus.', 'The instructions are the DNA.'],
       ['The smaller parts inside work together as a system.', 'Each part helps the others.'],
     ], ['In the model, which part holds the instructions?', ['The nucleus', 'The membrane', 'The cytoplasm'], 0,
@@ -237,7 +231,7 @@ const hospital: Lesson = {
     card('h-stem', '🌱', 'Stem cells', 'Stem cells are special.', 'c1-stem-cell', [
       ['Stem cells are unspecialised: "blank slates".', 'They have no special job yet.'],
       ['They can divide and make copies of themselves.', 'To divide = to split into two cells.'],
-      ['Or they can differentiate (change) into many cell types.', 'For example skin, blood, nerve, muscle, fat and immune cells.'],
+      ['Or they can differentiate (change) into many cell types.', 'The slide shows nerve, heart, muscle, intestine and liver cells.'],
     ], ['What is a stem cell?', ['A cell with no special job yet, that can become many cell types', 'A cell in a plant stem', 'A dead cell'], 0,
       'Stem cells are unspecialised. They can become many kinds of cell.'], 'Stem cell = blank slate, can become many cell types.'),
     card('h-types', '3️⃣', 'Three types of stem cell', 'Learn the three names.', 'c1-stem-cell', [

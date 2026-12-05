@@ -20,7 +20,7 @@ export const c1: Topic = {
       ['The same body shape', 'The same food', 'The same size'],
       'They look very different. But every one of them is made of cells.'),
     pair('c1-ecoli', 'E. coli bacteria and yeast.', ['Made of cells', 'Not made of cells'], 'Made of cells',
-      'E. coli bacteria and yeast are living things. So they are made of cells. One bacterium is one single cell.'),
+      'E. coli bacteria and yeast are living things. So they are made of cells.'),
 
     // Form meets function
     term('c1-ff-term', 'Form meets function',
@@ -61,8 +61,8 @@ export const c1: Topic = {
       'A stem cell has no job yet. It can divide and turn into many kinds of cell.'),
     pair('c1-ss-1', 'It can still become a nerve cell, a blood cell or a muscle cell.', SS, 'Stem cell',
       'A stem cell can still turn into many cell types. That is what makes it a stem cell.'),
-    pair('c1-ss-2', 'A red blood cell carrying oxygen round the body.', SS, 'Specialised cell',
-      'A red blood cell already has one special job. It is specialised. It is not a blank slate.'),
+    pair('c1-ss-2', 'A heart cell that already does its own job.', SS, 'Specialised cell',
+      'A heart cell already has its own job. It is specialised. It is not a blank slate.'),
 
     // The three types
     choice('c1-types', 'Which list gives the three main types of stem cell?',
@@ -76,8 +76,8 @@ export const c1: Topic = {
     ], 'Embryonic: from an embryo. Adult: in the adult body. Artificially induced: reprogrammed (changed) by scientists.'),
     choice('c1-induced', 'Which type of stem cell is "reprogrammed by scientists"?',
       'Artificially induced stem cells',
-      ['Embryonic stem cells', 'Adult stem cells', 'Red blood cells'],
-      'Artificially induced stem cells are normal cells. Scientists reprogram (change) them into stem cells.'),
+      ['Embryonic stem cells', 'Adult stem cells', 'Skin cells'],
+      'Artificially induced stem cells are reprogrammed (changed) by scientists.'),
 
     // Cells in medicine
     match('c1-medicine-match', 'Match each way scientists use cells to what it does.', [

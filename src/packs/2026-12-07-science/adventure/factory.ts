@@ -67,7 +67,7 @@ export const factory: World = {
         },
         {
           id: 'order-insulin', kind: 'order', concept: 'c3-beta-cells', photo: 'c3-beta-cells',
-          steps: ['The beta-cell takes in amino acids', 'It builds them into protein chains', 'Insulin is made', 'The insulin goes out to help the body'],
+          steps: ['The beta-cell takes in amino acids', 'It builds them into protein chains', 'Insulin is made', 'The insulin helps the whole organism'],
           prompt: 'A special factory: the beta-cell. Put the steps in order.',
           hint: 'First the building blocks come in.',
           why: 'Beta-cells absorb (take in) amino acids and build protein chains. That makes insulin for the body.',
@@ -98,7 +98,7 @@ export const factory: World = {
         {
           id: 'tap-nucleolus', kind: 'tap', concept: 'c4-nucleolus', diagram: 'animal-cell', answer: 'nucleolus',
           prompt: 'Tap the part that makes ribosomes.',
-          hint: 'It is a small dark part inside the nucleus.',
+          hint: 'It is located inside the nucleus.',
           why: 'The nucleolus is inside the nucleus. It makes ribosomes, and ribosomes make proteins.',
         },
         {

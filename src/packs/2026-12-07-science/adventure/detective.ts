@@ -71,7 +71,7 @@ export const detective: World = {
           fix: 'Respiration happens in the mitochondria.',
           fixes: ['Respiration happens in the mitochondria.', 'Respiration happens in the cell wall.', 'Respiration happens in the vacuole.'],
           prompt: 'Find the mistake in Leo\'s notes.',
-          hint: 'Which organelle is the "powerhouse"?',
+          hint: 'Which organelle makes the cell\'s energy?',
           why: 'Respiration happens in the mitochondria. The nucleus holds the DNA.',
         },
         {

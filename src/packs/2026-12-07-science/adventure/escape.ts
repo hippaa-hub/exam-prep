@@ -21,7 +21,7 @@ export const escape: World = {
           options: ['With curved glass, water drops and clear pebbles', 'With mirrors and candles', 'With a compound microscope', 'They could not'],
           answer: 'With curved glass, water drops and clear pebbles',
           whyNot: {
-            'With mirrors and candles': 'Mirrors do not make things bigger. People used curved glass and water drops.',
+            'With mirrors and candles': 'The slide says people used curved glass, drops of water and clear pebbles.',
             'With a compound microscope': 'The first compound microscope came later, in 1590.',
             'They could not': 'They could! Curved glass and water drops worked as simple lenses.',
           },
@@ -97,35 +97,8 @@ export const escape: World = {
     },
     {
       stage: 3, title: 'Room 3: The final lock',
-      intro: 'The last door opens with the right magnification. Remember: eyepiece × objective.',
+      intro: 'The last door opens with the people who first saw cells. Remember who saw what.',
       challenges: [
-        {
-          id: 'dial-400', kind: 'dial', concept: 'c2-magnification', target: 400, eyepieces: [10], objectives: [4, 10, 40],
-          prompt: 'The lock needs 400×. Choose the objective lens.',
-          hint: 'Total magnification = eyepiece × objective. 10 × ? = 400',
-          why: '10 × 40 = 400×.',
-        },
-        {
-          id: 'dial-150', kind: 'dial', concept: 'c2-magnification', target: 150, eyepieces: [5, 10, 15], objectives: [4, 10, 40],
-          story: 'Someone changed the eyepiece! This microscope has a 5×, a 10× and a 15× eyepiece.',
-          prompt: 'The lock needs 150×. Set both dials.',
-          hint: 'Which pair multiplies to 150? Try the 15× eyepiece.',
-          why: '15 × 10 = 150×. You always multiply eyepiece × objective.',
-        },
-        {
-          id: 'too-small', kind: 'pick', concept: 'c2-magnification',
-          story: 'You look at a cell with the 10× eyepiece and the 4× objective. The cell is too small to see well.',
-          prompt: 'What should you do?',
-          options: ['Change to the 40× objective lens', 'Change to a 2× objective lens', 'Add the numbers: 10 + 4', 'Look with only one eye'],
-          answer: 'Change to the 40× objective lens',
-          whyNot: {
-            'Change to a 2× objective lens': 'A smaller objective makes the cell look even smaller.',
-            'Add the numbers: 10 + 4': 'You never add. You multiply eyepiece × objective.',
-            'Look with only one eye': 'That does not change the magnification.',
-          },
-          hint: 'Which objective makes the total magnification bigger?',
-          why: 'A bigger objective makes the image bigger: 10 × 40 = 400× instead of 10 × 4 = 40×.',
-        },
         {
           id: 'who-am-i', kind: 'clues', concept: 'c2-leeuwenhoek',
           clues: ['I lived in the 1600s.', 'My lenses were very strong: up to 200×.', 'I looked at drops of pond water.', 'I saw tiny swimming living things. I called them "animalcules".'],

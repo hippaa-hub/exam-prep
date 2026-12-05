@@ -15,10 +15,7 @@ export const meanings: Record<string, string> = {
   'Up to 10×': "Up to 10× was the Janssens' first compound microscope of 1590.",
   'About 50×': "About 50× was Hooke's magnifier of 1665. He used it on cork.",
   'Up to 200×': "Up to 200× were Leeuwenhoek's lenses. They were strong enough to see living bacteria.",
-  'About 400×': '400× is a modern compound microscope: a 10× eyepiece times a 40× objective. The early scientists had nothing that strong.',
-  '4×': '4× is the weakest objective lens. With a 10× eyepiece the total is only 10 × 4 = 40×.',
-  '10×': 'With the 10× objective and the 10× eyepiece the total is 10 × 10 = 100×. That is bigger than 40× but smaller than 400×.',
-  '40×': '40× is the strongest objective lens. With a 10× eyepiece the total is 10 × 40 = 400×.',
+  'About 400×': 'None of the early scientists on the slides had a lens that strong.',
   'Single lens': 'A single lens is one piece of curved glass, one clear pebble or one drop of water.',
   'Compound microscope': 'A compound microscope has several lenses inside a tube. The Janssens made one in 1590.',
 
@@ -54,14 +51,14 @@ export const meanings: Record<string, string> = {
   'Taken in': 'Taken in: glucose, oxygen, water, fats and minerals come into the cell.',
   'Waste out': 'Waste out: carbon dioxide is the waste the cell must expel (push out).',
   'Stem cell': 'A stem cell is unspecialised (no job yet). It can still divide and become many cell types.',
-  'Specialised cell': 'A specialised cell already has one special job. For example, a red blood cell carries oxygen.',
+  'Specialised cell': 'A specialised cell already has one special job, like a heart, skin or muscle cell.',
   Form: 'Form is how the cell is built: its shape and structure.',
   Function: 'Function is the job the cell does.',
   'Made of cells': 'Every living thing is made of cells, even a single bacterium.',
-  'Not made of cells': 'Only things that were never alive are not made of cells, like a rock or glass.',
+  'Not made of cells': 'Every living thing is made of cells.',
   'A promise': 'A promise is a good thing stem cells could do: cure diseases, repair organs, save lives.',
   'A reason for regulation': 'Regulation means rules: strict monitoring, safety checks and ethical guidelines for new biotechnology.',
-  'In the pancreas': 'Beta-cells sit in small groups (islets) inside the pancreas.',
+  'In the pancreas': 'They are called pancreatic beta-cells: they are in the pancreas.',
   'In the liver': 'The liver is a very active organ with many mitochondria. But insulin comes from the pancreas.',
   'The parts depend on each other': 'Interdependent means the parts need each other to do the job.',
   'Each part works alone': 'That is the opposite of interdependent. In a system the parts need each other.',
@@ -74,17 +71,17 @@ export const whyNot: Record<string, Record<string, string>> = {
   // C1
   'c1-made-of': {
     'They all have a brain': 'A tree, yeast and bacteria have no brain. What every living thing shares is cells.',
-    'They are all green': 'Only plants and some microbes are green. But all of them are made of cells.',
-    'They can all move': 'A tree does not move about. But every living thing is made of cells.',
+    'They are all green': 'A snake and humans are not green. But all of them are made of cells.',
+    'They can all move': 'They behave completely differently. But every living thing is made of cells.',
   },
   'c1-diversity': {
     'The same body shape': 'Their shapes are very different. Their building blocks are the same: cells.',
-    'The same food': 'A tree makes its own food. A snake eats mice. Cells are what they share.',
-    'The same size': 'A bacterium is tiny. A tree is huge. Cells are what they share.',
+    'The same food': 'They behave completely differently. Cells are what they share.',
+    'The same size': 'They look completely different. Cells are what they share.',
   },
   'c1-ff-why': {
     'They come from different animals': 'Skin, heart, muscle and blood cells can all be in one body. Their jobs differ, so their shapes differ.',
-    'They are different ages': 'Age does not change a cell\'s type. Its job decides its shape. Form meets function.',
+    'They are different ages': 'Its job decides its shape. Form meets function.',
     'Some of them are plant cells': 'Skin, heart, muscle and blood cells are all animal cells. Their jobs make them different.',
   },
   'c1-coord': {
@@ -95,10 +92,10 @@ export const whyNot: Record<string, Record<string, string>> = {
   'c1-specialised': {
     'They can turn into any other kind of cell': 'That is a stem cell. A specialised cell already has its one special job.',
     'They have no job yet': 'That is a stem cell, a blank slate. Specialised cells have a job.',
-    'They only store water': 'Specialised cells do many jobs: carry oxygen, send signals, pull. Not only water.',
+    'They only store water': 'Specialised cells do dedicated roles to keep the organism alive. Not only water.',
   },
   'c1-stem-what': {
-    'A cell found only in plant stems': 'Stem does not mean plant stem here. Stem cells are in animals and humans too.',
+    'A cell found only in plant stems': 'Stem does not mean plant stem here. Stem cells can turn into many cell types in the body.',
     'A cell that has already become a muscle cell': 'A muscle cell is already specialised. A stem cell has no job yet.',
     'A dead cell': 'Stem cells are alive. They divide and turn into other cell types.',
   },
@@ -110,7 +107,7 @@ export const whyNot: Record<string, Record<string, string>> = {
   'c1-induced': {
     'Embryonic stem cells': 'Embryonic stem cells come from an embryo. Nobody reprograms them.',
     'Adult stem cells': 'Adult stem cells are found in the adult body. They are not reprogrammed.',
-    'Red blood cells': 'A red blood cell is a specialised cell. It is not a stem cell at all.',
+    'Skin cells': 'A skin cell is a specialised cell with its own job. It is not a stem cell.',
   },
   'c1-insulin': {
     'Stem cells are injected into the pancreas': 'Stem cells are used for tissue repair. Insulin is made by changed bacteria.',
@@ -152,12 +149,12 @@ export const whyNot: Record<string, Record<string, string>> = {
   // C2
   'c2-hooke-lamp': {
     'With the sun only': 'Hooke used his own light: an oil lamp and a globe lens.',
-    'With an electric light bulb': 'There were no electric lights in 1665.',
+    'With an electric light bulb': 'Hooke lit his specimens with an oil lamp and a globe lens.',
     'He did not use any light': 'You need light to see a specimen. Hooke used an oil lamp and a globe lens.',
   },
   'c2-ancient': {
-    'Mirrors and candles': 'Mirrors reflect light. They do not make things bigger. People used curved glass, water drops and clear pebbles.',
-    Telescopes: 'Telescopes are for far-away things. Early magnifiers were curved glass and water drops.',
+    'Mirrors and candles': 'The slide says people used curved glass, drops of water and clear pebbles.',
+    Telescopes: 'The slide says early magnifiers were curved glass, drops of water and clear pebbles.',
     'They could not': 'They could. Curved glass, drops of water and clear pebbles worked as simple single lenses.',
   },
   'c2-janssen-how': {
@@ -168,10 +165,10 @@ export const whyNot: Record<string, Record<string, string>> = {
   'c2-hooke-what': {
     'A drop of pond water': 'Pond water was Leeuwenhoek, around 1670. Hooke looked at a thin slice of cork.',
     'Blood cells': 'Blood cells were first seen by Leeuwenhoek. Hooke looked at cork.',
-    'A whole leaf': 'Hooke used a very thin slice of tree bark (cork). It was thin enough for light to pass through.',
+    'A whole leaf': 'Hooke used a thin slice of tree bark (cork).',
   },
   'c2-hooke-why': {
-    'They looked like phone cells': 'There were no phones in 1665. The boxes reminded him of monks\' rooms, cellae.',
+    'They looked like phone cells': 'The boxes reminded him of monks\' rooms, cellae.',
     'He named them after himself': 'He named them after cellae, the small rooms where monks lived. Not after himself.',
     'The word means "tiny animals"': '"Tiny animals" is animalcules, Leeuwenhoek\'s word. Cells comes from cellae, monks\' rooms.',
   },
@@ -179,21 +176,6 @@ export const whyNot: Record<string, Record<string, string>> = {
     '"Cellae"': 'Cellae were the monks\' rooms. They gave Hooke the word cells. Leeuwenhoek said animalcules.',
     '"Cells"': 'Cells was Hooke\'s word for the empty boxes in cork. Leeuwenhoek called living ones animalcules.',
     '"Microscopes"': 'A microscope is the tool. The swimming cells were called animalcules.',
-  },
-  'c2-formula': {
-    'Eyepiece + objective': 'You multiply, not add. 10× and 40× give 400×, not 50×.',
-    'Objective − eyepiece': 'Magnifications multiply. 10× and 40× give 10 × 40 = 400×.',
-    'Eyepiece ÷ objective': 'Magnifications multiply. 10× and 40× give 10 × 40 = 400×.',
-  },
-  'c2-total-40': {
-    '50×': 'That is 10 + 40. Magnifications multiply: 10 × 40 = 400×.',
-    '4×': 'That is 40 ÷ 10. Magnifications multiply: 10 × 40 = 400×.',
-    '30×': 'That is 40 − 10. Magnifications multiply: 10 × 40 = 400×.',
-  },
-  'c2-total-4': {
-    '14×': 'That is 10 + 4. Magnifications multiply: 10 × 4 = 40×.',
-    '400×': '400× needs the 40× objective. With the 4× objective: 10 × 4 = 40×.',
-    '6×': 'That is 10 − 4. Magnifications multiply: 10 × 4 = 40×.',
   },
 
   // C3
@@ -204,7 +186,7 @@ export const whyNot: Record<string, Record<string, string>> = {
   },
   'c3-beta-what': {
     'Producing glucose': 'Glucose is the fuel cells take in. Beta-cells make insulin.',
-    'Carrying oxygen': 'Carrying oxygen is the job of red blood cells. Beta-cells make insulin.',
+    'Carrying oxygen': 'Beta-cells specialise in making insulin.',
     'Making chlorophyll': 'Chlorophyll is in plant chloroplasts. Beta-cells are human cells that make insulin.',
   },
   'c3-beta-raw': {
@@ -223,7 +205,7 @@ export const whyNot: Record<string, Record<string, string>> = {
   },
   'c3-t1-therapy': {
     'Daily glucose injections': 'The problem is missing insulin, not missing glucose. Doctors give insulin injections.',
-    'Eating more sugar': 'Sugar would make blood glucose even higher. The missing hormone, insulin, must be put back.',
+    'Eating more sugar': 'Doctors give daily insulin injections. The missing hormone, insulin, must be put back.',
     'Removing the pancreas': 'The treatment puts back the missing insulin with daily injections.',
   },
   'c3-t1-future': {
@@ -288,7 +270,7 @@ export const whyNot: Record<string, Record<string, string>> = {
   },
   'c4-mito-liver': {
     'It needs to photosynthesise': 'Only plant cells photosynthesise. Liver cells need many mitochondria for energy.',
-    'It has no nucleus': 'Liver cells have a nucleus. They have many mitochondria because they work very hard.',
+    'It has no nucleus': 'Liver tissue is very active, so it needs a lot of energy: up to 100,000 mitochondria per cell.',
     'It stores a lot of water': 'Storing water is a vacuole job. Mitochondria are about energy.',
   },
   'c4-wall-made': {
@@ -319,7 +301,6 @@ export const simple: Record<string, string> = {
   'c2-janssen': 'In 1590 the Janssens put lenses in a sliding tube: the first compound microscope, up to 10×.',
   'c2-hooke': 'In 1665 Hooke saw empty boxes in cork at 50× and named them cells after monks\' rooms, cellae.',
   'c2-leeuwenhoek': 'Around 1670 Leeuwenhoek made 200× lenses and was the first to see living cells, his animalcules.',
-  'c2-magnification': 'Multiply the eyepiece by the objective: 10 × 40 = 400×.',
   'c2-plant-animal': 'Plant cells are boxes with a thick wall and green chloroplasts; animal cells are rounded, membrane only, stained blue or pink.',
   'c3-system': 'A system is a group of parts that need each other and work together for one job.',
   'c3-beta-cells': 'Beta-cells in the pancreas take in amino acids and build insulin; no cell works alone.',
@@ -341,7 +322,7 @@ export const simple: Record<string, string> = {
 /** A few short examples for each thing to know. */
 export const examples: Record<string, string[]> = {
   'c1-cells': ['A eucalyptus tree', 'A snake', 'E. coli bacteria and yeast', 'Humans'],
-  'c1-form-function': ['A muscle cell is long, to pull', 'A blood cell is small and round', 'Skin cells are flat'],
+  'c1-form-function': ['Skin, heart, muscle and blood cells all look different', 'Each one has a different job'],
   'c1-system': ['Nucleus + mitochondria + membrane', 'Parts give energy and food'],
   'c1-stem-cell': ['Can become a nerve cell', 'Can become a blood cell', 'Can copy itself'],
   'c1-stem-types': ['Embryonic', 'Adult', 'Artificially induced'],
@@ -351,10 +332,9 @@ export const examples: Record<string, string[]> = {
   'c2-janssen': ['1590', 'Lenses stacked in a sliding tube', 'Up to 10×'],
   'c2-hooke': ['1665, a slice of cork', 'About 50×', 'Cellae = monks\' rooms'],
   'c2-leeuwenhoek': ['About 1670, up to 200×', 'Bacteria, yeast, blood cells', '"Animalcules" = tiny animals'],
-  'c2-magnification': ['10 × 4 = 40×', '10 × 10 = 100×', '10 × 40 = 400×'],
   'c2-plant-animal': ['Plant: box shape, thick wall', 'Plant: green chloroplasts', 'Animal: stained blue or pink'],
   'c3-system': ['A cell: organelles working together', 'Each organelle has its own task'],
-  'c3-beta-cells': ['Beta-cells make insulin', 'They take in amino acids', 'Muscle cells use the insulin'],
+  'c3-beta-cells': ['Beta-cells make insulin', 'They take in amino acids', 'No single cell acts alone'],
   'c3-diabetes': ['Beta-cells destroyed', 'Daily insulin injections', 'Future: reprogram other cells'],
   'c3-respiration': ['In: glucose + oxygen', 'Out: carbon dioxide + water', 'Energy is released'],
   'c3-needs': ['Glucose: food fuel', 'Water: a solvent', 'Fats: for membranes', 'Carbon dioxide: waste out'],

@@ -36,7 +36,7 @@ export const c3: Topic = {
       ['Every cell does every job', 'Cells never touch each other', 'Only beta-cells matter'],
       'Many different specialised cells work together. Together they give the whole body what it needs.'),
     pair('c3-pancreas', 'Where are the beta-cells that make insulin?', ['In the pancreas', 'In the liver'], 'In the pancreas',
-      'Beta-cells sit in small groups (islets) inside the pancreas.'),
+      'They are called pancreatic beta-cells: they are in the pancreas.'),
 
     // Type 1 diabetes
     choice('c3-t1-what', 'What happens in Type 1 diabetes?',

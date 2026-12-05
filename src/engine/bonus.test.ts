@@ -2,7 +2,6 @@
 import { describe, expect, it } from 'vitest';
 import { conceptOf, itemsOf } from '../content/types';
 import { pack } from '../packs/2026-12-07-science';
-import { checkIdeas } from './check';
 import { bonusConcepts, buildBonusSession, journeyCeiling } from './journey';
 import { applyAnswer, type ProgressMap } from './progress';
 
@@ -27,12 +26,4 @@ describe('the daily journey: what today can reach', () => {
   });
 });
 
-describe('the magnification question', () => {
-  const item = itemsOf(pack).find((it) => it.id === 'w-magnification') as { ideas: Parameters<typeof checkIdeas>[1] };
-  it('does not tick "multiply" for an answer that does not say it', () => {
-    expect(checkIdeas('i do not know this', item.ideas).found).toEqual([false, false, false, false]);
-  });
-  it('ticks "multiply" for 10 x 40', () => {
-    expect(checkIdeas('eyepiece 10 x 40 objective = 400', item.ideas).found).toEqual([true, true, true, true]);
-  });
-});
+// (The magnification question was removed with total magnification on 5 Dec: not in the decks attached to the test.)

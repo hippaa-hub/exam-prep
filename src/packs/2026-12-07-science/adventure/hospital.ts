@@ -107,8 +107,8 @@ export const hospital: World = {
           options: ['Insulin', 'Glucose', 'Oxygen', 'DNA'],
           answer: 'Insulin',
           whyNot: {
-            Glucose: 'Glucose comes from food. Beta-cells make insulin.',
-            Oxygen: 'Oxygen comes from the air we breathe. Beta-cells make insulin.',
+            Glucose: 'Glucose is food fuel. Beta-cells make insulin.',
+            Oxygen: 'Cells take in oxygen. Beta-cells make insulin.',
             DNA: 'DNA is in every nucleus. It is not the problem here.',
           },
           hint: 'What do beta-cells make?',
@@ -185,7 +185,7 @@ export const hospital: World = {
         {
           id: 'clue-type', kind: 'clues', concept: 'c1-stem-types', photo: 'p-blood',
           story: 'Ana needs new blood tissue. The lab made stem cells for her.',
-          clues: ['They are stem cells.', 'They were NOT taken from an embryo.', 'They started as ordinary body cells.', 'Scientists reprogrammed (changed) them in the lab.'],
+          clues: ['They are stem cells.', 'They were NOT taken from an embryo.', 'Scientists made them.', 'Scientists reprogrammed (changed) them in the lab.'],
           options: ['Artificially induced stem cells', 'Embryonic stem cells', 'Adult stem cells'],
           answer: 'Artificially induced stem cells',
           whyNot: {

@@ -6,7 +6,7 @@ import type { MockExam } from '../../content/types';
 export const mocks: MockExam[] = [
   {
     id: 'mock-1', title: 'Mock Test', minutes: 40,
-    partA: ['w-cells-common', 'w-stem-define', 'w-medicine', 'w-hooke', 'w-magnification', 'w-system', 'w-diabetes', 'w-respiration', 'w-plant-only'],
+    partA: ['w-cells-common', 'w-stem-define', 'w-medicine', 'w-hooke', 'w-system', 'w-diabetes', 'w-respiration', 'w-plant-only'],
     partB: [],
   },
 ];

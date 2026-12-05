@@ -30,7 +30,7 @@ export const build: World = {
           },
           prompt: 'Build an animal cell. Be careful: two parts do not belong!',
           hint: 'Animal cells have no cell wall and no chloroplasts.',
-          why: 'An animal cell has a membrane, cytoplasm, a nucleus with a nucleolus, mitochondria and ribosomes.',
+          why: 'An animal cell has a membrane, cytoplasm, a nucleus and mitochondria. No cell wall, no chloroplasts.',
         },
         {
           id: 'sort-found', kind: 'sort', concept: 'c4-found-in',
@@ -103,7 +103,7 @@ export const build: World = {
         },
         {
           id: 'dry-plant', kind: 'pick', concept: 'c4-vacuole',
-          story: 'A plant has had no water for days. The vacuoles in its cells get small.',
+          story: 'In this plant cell, the large vacuole has almost no cell sap left.',
           prompt: 'What happens to the cells?',
           options: ['They are not firm any more', 'They lose their DNA', 'They make more chlorophyll', 'Nothing changes'],
           answer: 'They are not firm any more',
