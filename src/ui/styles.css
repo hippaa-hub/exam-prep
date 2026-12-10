@@ -1000,3 +1000,43 @@ textarea:focus { outline: none; border-color: var(--blue); }
 .review-score-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .review-bar { height: 12px; background: #f0e6d8; border-radius: 6px; overflow: hidden; margin: 6px 0 4px; }
 .review-bar div { height: 100%; background: #b5651d; border-radius: 6px; transition: width 0.3s; }
+
+/* Sort into boxes */
+.sort-boxes { display: flex; flex-direction: column; gap: 10px; }
+.sort-box { border: 2px dashed #cfcfcf; border-radius: 14px; padding: 8px; }
+.sort-box.open { border-color: var(--blue); background: var(--blue-soft); }
+.sort-box-head { width: 100%; min-height: 44px; border: none; background: none; font: inherit; font-weight: 900; color: var(--accent-dark); text-align: left; }
+.sort-box-cards { display: flex; flex-wrap: wrap; gap: 6px; }
+.sort-box-cards .chip { min-height: 44px; }
+
+/* Build a sentence */
+.build-sentence { font-size: 1.05rem; line-height: 1.6; background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; margin: 0; }
+.build-gap { color: var(--ink-soft); }
+.build-chosen { color: var(--blue-dark); font-weight: 800; }
+.build-right { color: var(--green-ink); font-weight: 800; }
+.build-wrong { color: var(--orange-ink); font-weight: 800; text-decoration: line-through; }
+.build-part { display: flex; flex-direction: column; gap: 6px; }
+
+/* Which graph? */
+.graph-options { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.graph-option { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 14px; border: 2px solid var(--line); border-bottom-width: 4px; background: #fff; font: inherit; color: var(--ink); text-align: left; }
+.graph-option.right { border-color: var(--green); background: var(--green-soft); }
+.graph-option.wrong { border-color: var(--orange); background: var(--orange-soft); }
+.graph-option.dim { opacity: 0.75; }
+.graph-letter { font-weight: 900; color: var(--accent-dark); }
+.graph-why { font-size: 0.92rem; font-weight: 700; }
+.mini-graph { width: 100%; height: auto; }
+.mini-graph .g-title { font-size: 12px; font-weight: 800; fill: var(--ink); }
+.mini-graph .g-label { font-size: 10.5px; font-weight: 700; fill: var(--ink); }
+.mini-graph .g-num { font-size: 10px; fill: var(--ink-soft); }
+.mini-graph .g-axis { stroke: var(--ink); stroke-width: 1.5; }
+.mini-graph .g-grid { stroke: var(--line); stroke-width: 1; }
+.mini-graph .g-bar { fill: var(--accent); }
+.mini-graph .g-dot { fill: var(--accent); }
+
+/* My report checklist */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.checklist label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 2px solid var(--line); border-radius: 14px; background: #fff; font-weight: 700; }
+.checklist label.ticked { border-color: var(--green); background: var(--green-soft); }
+.checklist input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--green-dark); }
+.checklist-group { margin: 12px 0 0; font-size: 0.95rem; color: var(--accent-dark); }

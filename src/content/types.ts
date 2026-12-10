@@ -156,6 +156,8 @@ export interface NumericItem extends ItemBase {
   }[];
   /** Known wrong answers (for the first field) and what to say about them. */
   slips?: { answer: number; say: string }[];
+  /** Decimals allowed (a decimal point on the keypad); an answer that rounds to the same 1 decimal place counts. */
+  decimals?: boolean;
 }
 
 /** A sequence: type the next two terms, say what kind it is, and give the evidence. */
@@ -181,7 +183,40 @@ export interface ErrorFindItem extends ItemBase {
   fixes: string[];
 }
 
-export type Item = TermItem | ChoiceItem | PairItem | MatchItem | TableItem | OrderItem | ShortItem | ExpressionItem | NumericItem | SequenceItem | ErrorFindItem;
+/** Sort into boxes: tap a card, then tap the box it belongs in (for example IDPV / DPV / CV). */
+export interface SortItem extends ItemBase {
+  type: 'sort';
+  boxes: string[];
+  /** Each card and the index of its right box. */
+  cards: { text: string; box: number }[];
+}
+
+/** Build a sentence: one phrase chip for each part ("If…", "then…", "because…"). */
+export interface BuildItem extends ItemBase {
+  type: 'build';
+  parts: { label: string; options: string[]; answer: number }[];
+}
+
+/** A small graph the app draws: a title, axis labels with units, and the points or bars. */
+export interface GraphSpec {
+  title?: string;
+  x: string;
+  y: string;
+  kind: 'bar' | 'scatter';
+  /** The labels along the x-axis, in order. */
+  xs: string[];
+  ys: number[];
+}
+
+/** Which graph? Pick the right one out of a few drawn graphs. Each graph says why it is right or wrong. */
+export interface GraphItem extends ItemBase {
+  type: 'graph';
+  graphs: { spec: GraphSpec; why: string }[];
+  answer: number;
+}
+
+export type Item = TermItem | ChoiceItem | PairItem | MatchItem | TableItem | OrderItem | ShortItem | ExpressionItem | NumericItem | SequenceItem | ErrorFindItem
+  | SortItem | BuildItem | GraphItem;
 export type ItemType = Item['type'];
 
 export interface Topic {
@@ -402,6 +437,11 @@ export interface Pack {
   clues?: { day: number; mock: number };
   /** Each day's lesson comes first, before Yesterday's clues (journey packs). */
   lessonFirst?: boolean;
+  /**
+   * "My report checklist": what the teacher's task sheet and rubric ask for, as tick boxes for her own report.
+   * Ticks are kept on the phone. Not marked and not part of the ring. No example answers.
+   */
+  checklist?: { title: string; intro: string; groups: { title: string; items: string[] }[] };
   /** Questions and answers to read on a free day (`rest`): the teacher's own questions, no test. */
   review?: { title: string; intro: string; items: { q: string; a: string }[] };
 }
@@ -490,5 +530,8 @@ export function answerText(item: Item): string {
     case 'numeric': return item.fields.map((f) => `${f.label}: ${fmtNum(f.answer)}`).join('\n');
     case 'sequence': return `Next: ${item.next.map(fmtNum).join(', ')} · ${item.kind} · ${item.rule}`;
     case 'errorFind': return `Wrong line: ${prettyMaths(item.lines[item.wrong])}\nFix: ${prettyMaths(item.fix)}`;
+    case 'sort': return item.boxes.map((b, i) => `${b}: ${item.cards.filter((c) => c.box === i).map((c) => c.text).join(', ')}`).join('\n');
+    case 'build': return item.parts.map((p) => `${p.label} ${p.options[p.answer]}`).join(' ');
+    case 'graph': return item.graphs[item.answer].why;
   }
 }

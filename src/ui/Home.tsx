@@ -244,6 +244,7 @@ export function Home({
         </div>
         <h2 id="today-h">{plan.label}</h2>
         {(restDay || plan.phase === 'exam-day') && pack.review && <ReviewCards review={pack.review} packId={pack.id} />}
+        {pack.checklist && plan.phase !== 'past' && <ReportChecklist checklist={pack.checklist} packId={pack.id} open={plan.phase === 'exam-day'} />}
         {plan.catchUp.length > 0 && (
           <ul className="chip-list">
             {plan.topics.map((t) => (
@@ -506,5 +507,52 @@ function ReviewCards({ review, packId }: { review: NonNullable<Pack['review']>; 
         ))}
       </ol>
     </div>
+  );
+}
+
+/**
+ * "My report checklist": the task sheet's and rubric's requirements as tick boxes for her own report.
+ * The ticks are kept on this phone; nothing is marked and nothing counts in the ring. No example answers.
+ */
+function ReportChecklist({ checklist, packId, open }: { checklist: NonNullable<Pack['checklist']>; packId: string; open: boolean }) {
+  const key = `checklist:${packId}`;
+  const [ticked, setTicked] = useState<Record<string, boolean>>(() => {
+    try { return JSON.parse(localStorage.getItem(key) ?? '{}') as Record<string, boolean>; } catch { return {}; }
+  });
+  const toggle = (item: string) => {
+    setTicked((t) => {
+      const n = { ...t, [item]: !t[item] };
+      if (n[item]) play('right');
+      try { localStorage.setItem(key, JSON.stringify(n)); } catch { /* private mode: the ticks just are not kept */ }
+      return n;
+    });
+  };
+  const all = checklist.groups.flatMap((g) => g.items);
+  const done = all.filter((i) => ticked[i]).length;
+  return (
+    <details className="review-list report-checklist" open={open}>
+      <summary><strong>📝 {checklist.title}</strong> <span className="muted small">{done} of {all.length} ticked</span></summary>
+      <p className="muted small">{checklist.intro}</p>
+      {checklist.groups.map((g) => (
+        <div key={g.title}>
+          <h3 className="checklist-group">{g.title}</h3>
+          <ul className="checklist">
+            {g.items.map((item) => (
+              <li key={item}>
+                <label className={ticked[item] ? 'ticked' : undefined}>
+                  <input type="checkbox" checked={!!ticked[item]} onChange={() => toggle(item)} />
+                  <span>{item}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {done > 0 && (
+        <button type="button" className="text-link" onClick={() => { setTicked({}); try { localStorage.removeItem(key); } catch { /* ignore */ } }}>
+          Clear all ticks
+        </button>
+      )}
+    </details>
   );
 }

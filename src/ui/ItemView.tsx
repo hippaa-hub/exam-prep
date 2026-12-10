@@ -1,7 +1,7 @@
 // One question on screen. Each kind of item has its own way of being answered;
 // all of them report a single outcome and then show the marking.
 import { useEffect, useMemo, useState } from 'react';
-import type { ChoiceItem, ErrorFindItem, ExpressionItem, NumericItem, SequenceItem, Item, MatchItem, OrderItem, PairItem, ShortItem, TableItem, TermItem } from '../content/types';
+import type { BuildItem, ChoiceItem, ErrorFindItem, GraphItem, SortItem, ExpressionItem, NumericItem, SequenceItem, Item, MatchItem, OrderItem, PairItem, ShortItem, TableItem, TermItem } from '../content/types';
 import { checkIdeas, hasEnoughWords, outcomeOfTicks, verdictSentence } from '../engine/check';
 import type { Outcome } from '../engine/progress';
 import { shuffle } from '../engine/rng';
@@ -10,8 +10,10 @@ import { MathsKeypad, lettersFor } from './MathsKeypad';
 import { NumberPad, readNumber, showNumber } from './NumberPad';
 import { fmtNum } from '../content/types';
 import { judgeExpression } from '../engine/judge';
+import { closeEnough } from '../engine/numbers';
 import { pretty } from '../engine/algebra';
 import { FillRows, type FillRow } from './FillRows';
+import { MiniGraph } from './MiniGraph';
 import { IdeaVerdict } from './IdeaVerdict';
 import { ListenRow } from './ListenRow';
 import { SimpleBox, spokenHelp } from './SimpleBox';
@@ -76,6 +78,9 @@ function itemBody(props: ViewProps<Item>) {
     case 'numeric': return <NumericView {...props} item={item} />;
     case 'sequence': return <SequenceView {...props} item={item} />;
     case 'errorFind': return <ErrorFindView {...props} item={item} />;
+    case 'sort': return <SortView {...props} item={item} />;
+    case 'build': return <BuildView {...props} item={item} />;
+    case 'graph': return <GraphView {...props} item={item} />;
   }
 }
 
@@ -474,26 +479,28 @@ export function NumberBoxes({ labels, values, active, locked, marks, onPick }: {
   );
 }
 
-function useNumberEntry(count: number) {
+function useNumberEntry(count: number, decimals = false) {
   const [values, setValues] = useState<string[]>(() => Array(count).fill(''));
   const [active, setActive] = useState(0);
   const key = (k: string) => setValues((v) => v.map((x, i) => {
     if (i !== active) return x;
     if (k === '-') return x.startsWith('-') ? x.slice(1) : `-${x}`;
-    return x.length >= 6 ? x : x + k;
+    if (k === '.') return x.includes('.') ? x : x === '' || x === '-' ? `${x}0.` : `${x}.`;
+    return x.length >= 7 ? x : x + k;
   }));
   const del = () => setValues((v) => v.map((x, i) => (i === active ? x.slice(0, -1) : x)));
-  const complete = values.every((v) => readNumber(v) !== null);
+  const complete = values.every((v) => readNumber(v, decimals) !== null);
   return { values, active, setActive, key, del, complete };
 }
 
 function NumericView({ item, locked, onResult, onCommit, quiet }: ViewProps<NumericItem>) {
-  const e = useNumberEntry(item.fields.length);
+  const decimals = !!item.decimals;
+  const e = useNumberEntry(item.fields.length, decimals);
   const [marks, setMarks] = useState<boolean[] | undefined>();
   const check = () => {
     onCommit?.();
-    const got = e.values.map(readNumber);
-    const m = item.fields.map((f, i) => got[i] === f.answer);
+    const got = e.values.map((v) => readNumber(v, decimals));
+    const m = item.fields.map((f, i) => got[i] !== null && closeEnough(got[i]!, f.answer, decimals));
     if (!quiet) setMarks(m);
     const slip = item.slips?.find((s) => s.answer === got[0]);
     const say = slip?.say ?? (m.some((x) => !x) && item.fields.length > 1
@@ -506,8 +513,8 @@ function NumericView({ item, locked, onResult, onCommit, quiet }: ViewProps<Nume
       <NumberBoxes labels={item.fields.map((f) => f.label)} values={e.values} active={e.active} locked={locked} marks={marks} onPick={e.setActive} />
       {!locked && (
         <>
-          <NumberPad onKey={e.key} onDelete={e.del} />
-          {item.fields.length > 1 && e.active < item.fields.length - 1 && readNumber(e.values[e.active]) !== null && (
+          <NumberPad onKey={e.key} onDelete={e.del} decimal={decimals} />
+          {item.fields.length > 1 && e.active < item.fields.length - 1 && readNumber(e.values[e.active], decimals) !== null && (
             <button type="button" className="btn ghost small" onClick={() => e.setActive(e.active + 1)}>Next box ▶</button>
           )}
           <button type="button" className="btn primary" disabled={!e.complete} onClick={check}>{quiet ? 'Save my answer' : 'Check my answer'}</button>
@@ -532,7 +539,7 @@ function SequenceView({ item, locked: lockedProp, onResult, onCommit, quiet }: V
   const [marks, setMarks] = useState<boolean[] | undefined>();
   const check = () => {
     onCommit?.();
-    const got = e.values.map(readNumber);
+    const got = e.values.map((v) => readNumber(v));
     const m = [got[0] === item.next[0], got[1] === item.next[1]];
     if (!quiet) setMarks(m);
     const parts = [m[0] && m[1] ? '' : 'the next terms', kind === item.kind ? '' : 'the type', rule === item.rule ? '' : 'the evidence'].filter(Boolean);
@@ -617,6 +624,131 @@ function ErrorFindView({ item, locked, onResult, onCommit }: ViewProps<ErrorFind
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+/** Sort into boxes: tap a card, then tap its box. Tap a placed card to take it back. */
+function SortView({ item, locked, onResult, onCommit }: ViewProps<SortItem>) {
+  const order = useMemo(() => shuffle(item.cards.map((_, i) => i)), [item]);
+  const [where, setWhere] = useState<(number | null)[]>(() => item.cards.map(() => null));
+  const [held, setHeld] = useState<number | null>(null);
+  const left = order.filter((i) => where[i] === null);
+  const complete = left.length === 0;
+  const put = (box: number) => {
+    if (locked || held === null) return;
+    setWhere((w) => w.map((x, i) => (i === held ? box : x)));
+    setHeld(null);
+  };
+  const check = () => {
+    onCommit?.();
+    const wrong = item.cards.filter((c, i) => where[i] !== c.box).map((c) => c.text);
+    onResult(wrong.length === 0 ? 'right' : 'wrong', wrong.length ? `Check: ${wrong.join(', ')}.` : undefined);
+  };
+  return (
+    <div className="item">
+      <Prompt text={item.prompt} kicker="Sort into boxes" />
+      {left.length > 0 && (
+        <>
+          <p className="hint">{held === null ? 'Tap a card, then tap its box.' : 'Now tap the box it goes in.'}</p>
+          <div className="chips" role="group" aria-label="Cards to sort">
+            {left.map((i) => (
+              <button key={i} type="button" disabled={locked} aria-pressed={held === i}
+                className={held === i ? 'chip placed-chip' : 'chip'} onClick={() => setHeld(held === i ? null : i)}>
+                {item.cards[i].text}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      <div className="sort-boxes">
+        {item.boxes.map((b, bi) => (
+          <div key={b} className={`sort-box${held !== null ? ' open' : ''}`}>
+            <button type="button" className="sort-box-head" disabled={locked || held === null} onClick={() => put(bi)}>{b}</button>
+            <div className="sort-box-cards">
+              {order.filter((i) => where[i] === bi).map((i) => (
+                <button key={i} type="button" disabled={locked}
+                  className={locked ? (item.cards[i].box === bi ? 'chip right' : 'chip wrong') : 'chip'}
+                  onClick={() => setWhere((w) => w.map((x, j) => (j === i ? null : x)))}
+                  aria-label={locked ? item.cards[i].text : `${item.cards[i].text} (tap to take back)`}>
+                  {item.cards[i].text}
+                  {locked && item.cards[i].box !== bi && <small> → {item.boxes[item.cards[i].box]}</small>}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      {!locked && <button type="button" className="btn primary" disabled={!complete} onClick={check}>Check</button>}
+    </div>
+  );
+}
+
+/** Build a sentence: one chip for each part. The sentence grows as she picks. */
+function BuildView({ item, locked, onResult, onCommit }: ViewProps<BuildItem>) {
+  const orders = useMemo(() => item.parts.map((p) => shuffle(p.options.map((_, i) => i))), [item]);
+  const [picked, setPicked] = useState<(number | null)[]>(() => item.parts.map(() => null));
+  const complete = picked.every((p) => p !== null);
+  const check = () => {
+    onCommit?.();
+    const wrong = item.parts.filter((p, i) => picked[i] !== p.answer).map((p) => `"${p.label}"`);
+    onResult(wrong.length === 0 ? 'right' : 'wrong', wrong.length ? `Check the ${wrong.join(' and ')} part.` : undefined);
+  };
+  return (
+    <div className="item">
+      <Prompt text={item.prompt} kicker="Build the sentence" />
+      <p className="build-sentence" aria-live="polite">
+        {item.parts.map((p, i) => (
+          <span key={p.label}>
+            <strong>{p.label}</strong>{' '}
+            <span className={picked[i] === null ? 'build-gap' : locked ? (picked[i] === p.answer ? 'build-right' : 'build-wrong') : 'build-chosen'}>
+              {picked[i] === null ? '…' : p.options[picked[i]!]}
+            </span>{' '}
+          </span>
+        ))}
+      </p>
+      {item.parts.map((p, i) => (
+        <div key={p.label} className="build-part">
+          <div className="seq-q">{p.label}…</div>
+          <div className="options">
+            {orders[i].map((j) => (
+              <button key={j} type="button" disabled={locked}
+                className={locked ? (j === p.answer ? 'option right' : j === picked[i] ? 'option wrong' : 'option dim') : j === picked[i] ? 'option picked' : 'option'}
+                onClick={() => setPicked((cur) => cur.map((x, k) => (k === i ? j : x)))}>
+                {p.options[j]}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      {!locked && <button type="button" className="btn primary" disabled={!complete} onClick={check}>Check</button>}
+    </div>
+  );
+}
+
+/** Which graph? Tap the right graph. After the tap, each graph says what is right or wrong with it. */
+function GraphView({ item, locked, onResult }: ViewProps<GraphItem>) {
+  const order = useMemo(() => shuffle(item.graphs.map((_, i) => i)), [item]);
+  const [picked, setPicked] = useState<number | null>(null);
+  const pick = (i: number) => {
+    if (locked || picked !== null) return;
+    setPicked(i);
+    onResult(i === item.answer ? 'right' : 'wrong', i === item.answer ? undefined : item.graphs[i].why);
+  };
+  const done = locked || picked !== null;
+  return (
+    <div className="item">
+      <Prompt text={item.prompt} kicker="Which graph?" />
+      <div className="graph-options">
+        {order.map((i, n) => (
+          <button key={i} type="button" disabled={done} onClick={() => pick(i)}
+            className={done ? (i === item.answer ? 'graph-option right' : i === picked ? 'graph-option wrong' : 'graph-option dim') : 'graph-option'}>
+            <span className="graph-letter">Graph {'ABCD'[n]}</span>
+            <MiniGraph spec={item.graphs[i].spec} />
+            {done && <span className="graph-why">{item.graphs[i].why}</span>}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
