@@ -1056,3 +1056,19 @@ textarea:focus { outline: none; border-color: var(--blue); }
 .ladder-level .band { font-weight: 900; }
 .ladder-level .rubric { font-size: 0.88rem; color: var(--ink-soft); font-style: italic; margin: 2px 0 6px; }
 .ladder-level p { margin: 0; }
+
+/* Mini-lab */
+.lab-box { width: 100%; height: auto; border-radius: 14px; border: 2px solid var(--line); margin: 8px 0; display: block; }
+.lab-water { fill: #eaf4ff; }
+.lab-line { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.lab-dot { fill: var(--accent); }
+.lab-dot.crossed { fill: var(--green); }
+.lab-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+.lab-table caption { font-size: 0.85rem; font-weight: 800; text-align: left; margin-bottom: 4px; }
+.lab-table th, .lab-table td { border: 1.5px solid var(--line); padding: 5px 4px; text-align: center; }
+.lab-table thead th { background: var(--accent-soft); font-size: 0.8rem; }
+.lab-mean { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.lab-mean input { width: 4.2em; font: inherit; font-size: 1rem; text-align: center; padding: 4px; border-radius: 8px; border: 2px solid var(--line); }
+.lab-mean .btn.small { min-height: 32px; padding: 2px 8px; font-size: 0.8rem; align-self: center; }
+.lab-hint { color: var(--ink-soft); margin: 4px 0 0; }
+.mini-lab .btn.primary { margin-top: 6px; width: 100%; }

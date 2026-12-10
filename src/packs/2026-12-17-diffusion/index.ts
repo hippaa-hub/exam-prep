@@ -22,6 +22,10 @@ export const pack: Pack = {
   topics: [...topics, ...phase2Topics].map((t) => ({ ...t, items: [...t.items, ...(rateItems[t.id] ?? [])] })),
   lessons,
   ladder,
+  minilab: {
+    title: 'Mini-lab: table, mean and graph',
+    intro: 'A pretend experiment (not your test): does warmer water make more particles cross the line in 10 s? Run 3 trials at each temperature, then work out the means. New results every time.',
+  },
   simple,
   examples,
   // The plan file's days, with Phase 2 spread so the last day is not the heaviest: command words with the

@@ -8,6 +8,7 @@ import { RING_BEFORE_WARM_UP, WARM_UP_SHARE, ringValue } from '../engine/ring';
 import { newBadges, type Badge } from '../engine/rewards';
 import { nextTask, type Task } from '../engine/tasks';
 import { Mascot, type Mood } from './Mascot';
+import { MiniLab } from './MiniLab';
 import { Ring } from './Ring';
 import { play } from './sound';
 
@@ -246,6 +247,7 @@ export function Home({
         {(restDay || plan.phase === 'exam-day') && pack.review && <ReviewCards review={pack.review} packId={pack.id} />}
         {pack.checklist && plan.phase !== 'past' && <ReportChecklist checklist={pack.checklist} packId={pack.id} open={plan.phase === 'exam-day'} />}
         {pack.ladder && plan.phase !== 'past' && plan.phase !== 'exam-day' && <BandLadder ladder={pack.ladder} />}
+        {pack.minilab && plan.phase !== 'past' && plan.phase !== 'exam-day' && <MiniLab {...pack.minilab} />}
         {plan.catchUp.length > 0 && (
           <ul className="chip-list">
             {plan.topics.map((t) => (
