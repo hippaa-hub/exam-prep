@@ -8,26 +8,26 @@ import type { BuildItem, ChoiceItem, GraphItem, GraphSpec, Item, NumericItem, Pa
 import { colouring, potato, practice, showTrial, type DataSet } from './data';
 
 /** Multiple choice: the right answer, then each wrong answer with the reason it is wrong. */
-function q(concept: string, id: string, prompt: string, correct: string, wrong: [string, string][], explain: string): ChoiceItem {
+export function q(concept: string, id: string, prompt: string, correct: string, wrong: [string, string][], explain: string): ChoiceItem {
   return { id, concept, type: 'choice', prompt, options: [correct, ...wrong.map((w) => w[0])], answer: 0, explain, whyNot: Object.fromEntries(wrong) };
 }
 
 /** This or that: two buttons. `whyOther` says why the other one is wrong. */
-function tf(concept: string, id: string, prompt: string, options: [string, string], correct: string, whyOther: string, explain: string): PairItem {
+export function tf(concept: string, id: string, prompt: string, options: [string, string], correct: string, whyOther: string, explain: string): PairItem {
   const answer = options.indexOf(correct) as 0 | 1;
   if (answer < 0) throw new Error(`${id}: "${correct}" is not an option`);
   return { id, concept, type: 'pair', prompt, options, answer, explain, whyNot: { [options[1 - answer]]: whyOther } };
 }
 
-const TF: [string, string] = ['True', 'False'];
+export const TF: [string, string] = ['True', 'False'];
 
 /** Sort cards into boxes: [card, box index]. */
-function sort(concept: string, id: string, prompt: string, boxes: string[], cards: [string, number][], explain: string): SortItem {
+export function sort(concept: string, id: string, prompt: string, boxes: string[], cards: [string, number][], explain: string): SortItem {
   return { id, concept, type: 'sort', prompt, boxes, cards: cards.map(([text, box]) => ({ text, box })), explain };
 }
 
 /** Build a sentence: for each part, the right phrase first, then the wrong ones. */
-function build(concept: string, id: string, prompt: string, parts: [label: string, right: string, wrong: string[]][], explain: string): BuildItem {
+export function build(concept: string, id: string, prompt: string, parts: [label: string, right: string, wrong: string[]][], explain: string): BuildItem {
   return { id, concept, type: 'build', prompt, parts: parts.map(([label, right, wrong]) => ({ label, options: [right, ...wrong], answer: 0 })), explain };
 }
 

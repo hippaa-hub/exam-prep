@@ -215,8 +215,21 @@ export interface GraphItem extends ItemBase {
   answer: number;
 }
 
+/** Rate the answer: a student's answer to one rubric strand; she picks its band and may say why. */
+export interface RateItem extends ItemBase {
+  type: 'rate';
+  /** The student's answer she rates. */
+  answerText: string;
+  /** The band labels, in order (1–2, 3–4, 5–6, 7–8). */
+  bands: string[];
+  /** The index of the right band. */
+  band: number;
+  /** Why it is in that band, shown after she answers. */
+  why: string;
+}
+
 export type Item = TermItem | ChoiceItem | PairItem | MatchItem | TableItem | OrderItem | ShortItem | ExpressionItem | NumericItem | SequenceItem | ErrorFindItem
-  | SortItem | BuildItem | GraphItem;
+  | SortItem | BuildItem | GraphItem | RateItem;
 export type ItemType = Item['type'];
 
 export interface Topic {
@@ -442,6 +455,11 @@ export interface Pack {
    * Ticks are kept on the phone. Not marked and not part of the ring. No example answers.
    */
   checklist?: { title: string; intro: string; groups: { title: string; items: string[] }[] };
+  /**
+   * The band ladder: for each rubric strand, the same kind of answer written at each band (1–2 to 7–8),
+   * on other experiments, so she can see what makes the top band. Not marked.
+   */
+  ladder?: { title: string; intro: string; bands: string[]; strands: { strand: string; rubric: string[]; levels: string[] }[] };
   /** Questions and answers to read on a free day (`rest`): the teacher's own questions, no test. */
   review?: { title: string; intro: string; items: { q: string; a: string }[] };
 }
@@ -533,5 +551,6 @@ export function answerText(item: Item): string {
     case 'sort': return item.boxes.map((b, i) => `${b}: ${item.cards.filter((c) => c.box === i).map((c) => c.text).join(', ')}`).join('\n');
     case 'build': return item.parts.map((p) => `${p.label} ${p.options[p.answer]}`).join(' ');
     case 'graph': return item.graphs[item.answer].why;
+    case 'rate': return `${item.bands[item.band]}: ${item.why}`;
   }
 }

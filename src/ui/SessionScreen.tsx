@@ -16,7 +16,7 @@ import { PatternPicture } from './PatternPicture';
 
 /** Questions with a worked answer: the feedback shows what went wrong and the working, not answer options. */
 // These show "What happened?" and the answer after a miss (the new lab-report types too: sort, build, graph).
-const CALC = new Set<Item['type']>(['expression', 'numeric', 'sequence', 'errorFind', 'sort', 'build', 'graph']);
+const CALC = new Set<Item['type']>(['expression', 'numeric', 'sequence', 'errorFind', 'sort', 'build', 'graph', 'rate']);
 import { Confetti } from './Confetti';
 import { ItemView } from './ItemView';
 import { LearnedGain } from './LearnedGain';

@@ -2,11 +2,14 @@
 // The test: a lab report on a membrane simulation (pore size). The teacher attached the slides
 // "How Do Materials Get In and Out of Cells?", the task sheet with both rubrics, and the simulation.
 // Notes and corrections: DIFFUSION_STUDIED.md (private). Phase 1 (10 Dec): the science, B1–B4, C1–C3 and the
-// report checklist. Phase 2 adds C4–C7 (conclusion and evaluation), the band ladder and command words.
+// report checklist. Phase 2 (10 Dec): C4–C7 (conclusion and evaluation), command words, the band ladder,
+// "Rate the answer" and "Write, then compare".
 // RULE: nothing here answers her own pore-size experiment. Worked examples use other experiments only.
 import type { Pack } from '../../content/types';
 import { topics } from './items';
+import { ladder, rateItems } from './ladder';
 import { lessons } from './lessons';
+import { phase2Topics } from './phase2';
 import { examples, simple } from './why';
 
 export const pack: Pack = {
@@ -15,12 +18,19 @@ export const pack: Pack = {
   title: 'Diffusion lab report: Criterion B and C',
   date: '2026-12-17',
   criteria: ['B: inquiring and designing', 'C: processing and evaluating'],
-  topics,
+  // Phase 1 and Phase 2 topics, each with its "Rate the answer" questions from the band ladder.
+  topics: [...topics, ...phase2Topics].map((t) => ({ ...t, items: [...t.items, ...(rateItems[t.id] ?? [])] })),
   lessons,
+  ladder,
   simple,
   examples,
+  // The plan file's days, with Phase 2 spread so the last day is not the heaviest: command words with the
+  // science on Saturday (explaining is her weak point), the conclusion with the graph on Tuesday.
   plan: [
-    { day: -5, label: 'Learn the science: membranes, diffusion and osmosis', topics: ['D'], extras: [{ kind: 'learn', topic: 'D' }] },
+    {
+      day: -5, label: 'The science (membranes, diffusion, osmosis) and the command words', topics: ['D', 'WORDS'],
+      extras: [{ kind: 'learn', topic: 'D' }, { kind: 'learn', topic: 'WORDS' }],
+    },
     {
       day: -4, label: 'Criterion B: research question and hypothesis', topics: ['B1', 'B2'],
       extras: [{ kind: 'learn', topic: 'B1' }, { kind: 'learn', topic: 'B2' }],
@@ -30,10 +40,13 @@ export const pack: Pack = {
       extras: [{ kind: 'learn', topic: 'B3' }, { kind: 'learn', topic: 'B4' }],
     },
     {
-      day: -2, label: 'Criterion C: raw table, mean and graph', topics: ['C1', 'C2', 'C3'],
-      extras: [{ kind: 'learn', topic: 'C1' }, { kind: 'learn', topic: 'C2' }, { kind: 'learn', topic: 'C3' }],
+      day: -2, label: 'Criterion C: raw table, mean, graph and conclusion', topics: ['C1', 'C2', 'C3', 'C4'],
+      extras: [{ kind: 'learn', topic: 'C1' }, { kind: 'learn', topic: 'C2' }, { kind: 'learn', topic: 'C3' }, { kind: 'learn', topic: 'C4' }],
     },
-    { day: -1, label: 'Mixed review of everything' },
+    {
+      day: -1, label: 'Criterion C: evaluation and improvements, then everything mixed', topics: ['C5', 'C6', 'C7'],
+      extras: [{ kind: 'learn', topic: 'C5' }, { kind: 'learn', topic: 'C6' }, { kind: 'learn', topic: 'C7' }],
+    },
   ],
   // Her own report, ticked off on the phone. Taken from the task sheet and the rubric. No example answers.
   checklist: {

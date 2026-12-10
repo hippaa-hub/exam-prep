@@ -1,7 +1,7 @@
 // One question on screen. Each kind of item has its own way of being answered;
 // all of them report a single outcome and then show the marking.
 import { useEffect, useMemo, useState } from 'react';
-import type { BuildItem, ChoiceItem, ErrorFindItem, GraphItem, SortItem, ExpressionItem, NumericItem, SequenceItem, Item, MatchItem, OrderItem, PairItem, ShortItem, TableItem, TermItem } from '../content/types';
+import type { BuildItem, ChoiceItem, ErrorFindItem, GraphItem, RateItem, SortItem, ExpressionItem, NumericItem, SequenceItem, Item, MatchItem, OrderItem, PairItem, ShortItem, TableItem, TermItem } from '../content/types';
 import { checkIdeas, hasEnoughWords, outcomeOfTicks, verdictSentence } from '../engine/check';
 import type { Outcome } from '../engine/progress';
 import { shuffle } from '../engine/rng';
@@ -81,6 +81,7 @@ function itemBody(props: ViewProps<Item>) {
     case 'sort': return <SortView {...props} item={item} />;
     case 'build': return <BuildView {...props} item={item} />;
     case 'graph': return <GraphView {...props} item={item} />;
+    case 'rate': return <RateView {...props} item={item} />;
   }
 }
 
@@ -749,6 +750,39 @@ function GraphView({ item, locked, onResult }: ViewProps<GraphItem>) {
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** Rate the answer: read a student's answer, pick its band, say why in a few words (optional), then check. */
+function RateView({ item, locked, onResult, onCommit }: ViewProps<RateItem>) {
+  const [picked, setPicked] = useState<number | null>(null);
+  const [why, setWhy] = useState('');
+  const check = () => {
+    if (picked === null) return;
+    onCommit?.();
+    const off = Math.abs(picked - item.band);
+    onResult(off === 0 ? 'right' : 'wrong',
+      off === 0 ? item.why : `You chose ${item.bands[picked]}. It is ${item.bands[item.band]}: ${item.why}`);
+  };
+  return (
+    <div className="item">
+      <Prompt text={item.prompt} kicker="Rate the answer" />
+      <blockquote className="rate-answer">{item.answerText}</blockquote>
+      <div className="seq-q">Which band is it?</div>
+      <div className="rate-bands" role="group" aria-label="Bands">
+        {item.bands.map((b, i) => (
+          <button key={b} type="button" disabled={locked} onClick={() => setPicked(i)}
+            className={locked ? (i === item.band ? 'option right' : i === picked ? 'option wrong' : 'option dim') : i === picked ? 'option picked' : 'option'}>{b}</button>
+        ))}
+      </div>
+      {picked !== null && (
+        <div className="why">
+          <label htmlFor={`why-${item.id}`}>Why? A few words (you can skip this).</label>
+          <textarea id={`why-${item.id}`} rows={2} value={why} readOnly={locked} onChange={(e) => setWhy(e.target.value)} placeholder="It has… / It is missing…" />
+        </div>
+      )}
+      {!locked && <button type="button" className="btn primary" disabled={picked === null} onClick={check}>Check</button>}
     </div>
   );
 }

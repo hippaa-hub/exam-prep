@@ -116,3 +116,14 @@ describe('diffusion pack numbers', () => {
     for (const l of pack.lessons ?? []) expect(JSON.stringify(l).toLowerCase(), l.topic).not.toMatch(/pore/);
   });
 });
+
+import { ladder as ladderData } from './ladder';
+describe('band ladder', () => {
+  it('has an answer and a rubric line for every band, and never the pore-size test', () => {
+    for (const st of ladderData.strands) {
+      expect(st.levels).toHaveLength(ladderData.bands.length);
+      expect(st.rubric).toHaveLength(ladderData.bands.length);
+    }
+    expect(JSON.stringify(ladderData)).not.toMatch(/pore/i);
+  });
+});

@@ -245,6 +245,7 @@ export function Home({
         <h2 id="today-h">{plan.label}</h2>
         {(restDay || plan.phase === 'exam-day') && pack.review && <ReviewCards review={pack.review} packId={pack.id} />}
         {pack.checklist && plan.phase !== 'past' && <ReportChecklist checklist={pack.checklist} packId={pack.id} open={plan.phase === 'exam-day'} />}
+        {pack.ladder && plan.phase !== 'past' && plan.phase !== 'exam-day' && <BandLadder ladder={pack.ladder} />}
         {plan.catchUp.length > 0 && (
           <ul className="chip-list">
             {plan.topics.map((t) => (
@@ -554,5 +555,45 @@ function ReportChecklist({ checklist, packId, open }: { checklist: NonNullable<P
         </button>
       )}
     </details>
+  );
+}
+
+/**
+ * The band ladder: the same kind of answer at each band, on other experiments. She taps two bands to
+ * compare them (the lower and the top band at first). Only for reading: nothing is marked.
+ */
+function BandLadder({ ladder }: { ladder: NonNullable<Pack['ladder']> }) {
+  return (
+    <details className="review-list band-ladder">
+      <summary><strong>🪜 {ladder.title}</strong></summary>
+      <p className="muted small">{ladder.intro}</p>
+      {ladder.strands.map((s) => <LadderStrand key={s.strand} strand={s} bands={ladder.bands} />)}
+    </details>
+  );
+}
+
+function LadderStrand({ strand, bands }: { strand: NonNullable<Pack['ladder']>['strands'][number]; bands: string[] }) {
+  const top = bands.length - 1;
+  const [shown, setShown] = useState<number[]>([1, top]);
+  const tap = (i: number) => {
+    play('almost');
+    setShown((cur) => (cur.includes(i) ? (cur.length > 1 ? cur.filter((x) => x !== i) : cur) : [...cur, i].slice(-2)).sort((a, b) => a - b));
+  };
+  return (
+    <section className="ladder-strand">
+      <h3>{strand.strand}</h3>
+      <div className="ladder-bands" role="group" aria-label={`Bands to compare: ${strand.strand}`}>
+        {bands.map((b, i) => (
+          <button key={b} type="button" className={shown.includes(i) ? 'on' : undefined} aria-pressed={shown.includes(i)} onClick={() => tap(i)}>{b}</button>
+        ))}
+      </div>
+      {shown.map((i) => (
+        <div key={i} className={`ladder-level${i === top ? ' top' : ''}`}>
+          <div className="band">Band {bands[i]}</div>
+          <div className="rubric">Rubric: {strand.rubric[i]}</div>
+          <p>{strand.levels[i]}</p>
+        </div>
+      ))}
+    </section>
   );
 }

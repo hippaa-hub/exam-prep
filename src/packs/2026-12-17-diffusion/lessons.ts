@@ -221,4 +221,105 @@ const C3: Lesson = {
   ],
 };
 
-export const lessons: Lesson[] = [D, B1, B2, B3, B4, C1, C2, C3];
+const WORDS: Lesson = {
+  topic: 'WORDS',
+  title: 'Command words',
+  blurb: 'State, outline, describe, explain, discuss: what each one asks for.',
+  cards: [
+    card('l-w-five', '🗣️', 'Five command words', 'The command word tells you how much to write.', [
+      ['State: give a short answer, no explanation.', 'The IDPV is water temperature (°C).'],
+      ['Outline: give a brief account or summary.', 'The top band in Criterion B uses "outline".'],
+      ['Describe: give a detailed account.', 'C v, 7–8: "describe improvements".'],
+      ['Explain: give reasons or causes ("because…").', 'Your teacher wants you to explain more.'],
+      ['Discuss: a balanced review, for and against, with evidence.', 'C iii and iv, 7–8: "discuss the validity".'],
+    ], ['Which command word needs "because…"?', ['Explain', 'State', 'Outline'], 0, 'Explain = give reasons or causes.'],
+    'State < outline < describe < explain < discuss.'),
+    card('l-w-ladder', '🪜', 'Climbing the bands', 'The same answer can get more marks with more explaining. Food colouring hypothesis:', [
+      ['3–4 (state): "The hotter the water, the faster the colour will spread."', 'A prediction only.'],
+      ['7–8 (outline using scientific reasoning): "…because particles in warmer water have more kinetic energy and move faster."', 'The science reason lifts it to the top.'],
+      ['Open the Band ladder on Home to compare every strand.', 'Tap two bands to see the difference.'],
+    ], ['What lifts an answer to 7–8?', ['Scientific reasoning', 'Longer words', 'Nicer handwriting'], 0, 'The top band needs scientific reasoning.'],
+    'Do not just state: explain with science.'),
+  ],
+};
+
+const C4: Lesson = {
+  topic: 'C4',
+  title: 'Observations and conclusion',
+  blurb: 'Strand ii: the pattern, with numbers, explained with science.',
+  cards: [
+    card('l-c4-pattern', '🔍', 'Describe the pattern', 'Food colouring: 176.0 s at 10 °C, 121.0 s at 20 °C, 68.0 s at 40 °C, 38.0 s at 60 °C.', [
+      ['Which way does it go? As the temperature went up, the time went down.', 'Look at the graph.'],
+      ['Give numbers: "As temperature increased from 10 °C to 60 °C, the mean time fell from 176.0 s to 38.0 s."', 'Start and end values.'],
+      ['Sentence starter: "The data shows that as ___ increased, ___ increased/decreased from ___ to ___."', 'Use it in your report.'],
+    ], ['What must a pattern sentence have?', ['The direction and numbers', 'Only "it changed"', 'Your opinion'], 0, 'Which way, and the numbers.'],
+    'Which way + numbers.'),
+    card('l-c4-science', '🧠', 'Explain it with science', 'Then say WHY, with science.', [
+      ['"Higher temperature → faster diffusion,"', 'The relationship between the variables.'],
+      ['"because particles have more kinetic energy and spread from high to low concentration faster."', 'The science reason.'],
+      ['Potato in pure water gained mass, because the inside of the potato cells had the higher concentration, so water moved in.', 'Osmosis explains the potato.'],
+    ], ['Which word starts the science part?', ['because', 'and', 'then'], 0, '"This happens because ___ (science)."'],
+    'Pattern + numbers + because (science).'),
+  ],
+};
+
+const C5: Lesson = {
+  topic: 'C5',
+  title: 'Was the hypothesis supported?',
+  blurb: 'Strand iii: discuss the validity of the hypothesis.',
+  cards: [
+    card('l-c5-three', '✅', 'Supported, partly, or not', 'Compare how your results match your hypothesis.', [
+      ['Supported: every result fits.', 'Food colouring: the time fell at every temperature.'],
+      ['Partly supported: most results fit, but not all.', 'Say which result does not fit.'],
+      ['Not supported: the results go the other way, or show no pattern.', 'That is fine too: say why.'],
+    ], ['Most results fit, one does not. The hypothesis is…', ['Partly supported', 'Supported', 'Not supported'], 0, 'Partly supported, and name the result that breaks the pattern.'],
+    'Supported / partly supported / not supported, because…'),
+    card('l-c5-discuss', '⚖️', 'Discuss it', 'The top band says "discuss the validity".', [
+      ['"My hypothesis was right." gives no data, no pattern, no science.', 'Bottom band.'],
+      ['Add the numbers: "The mean time fell from 176.0 s at 10 °C to 38.0 s at 60 °C."', 'Evidence.'],
+      ['Add the science, and say if it was what you expected.', 'The task sheet asks: "Was it what you expected?"'],
+    ], ['What does "My hypothesis was right." lack?', ['Data, pattern and science', 'Nothing', 'A title'], 0, 'No data, no pattern, no science.'],
+    'Supported? + numbers + science + expected?'),
+  ],
+};
+
+const C6: Lesson = {
+  topic: 'C6',
+  title: 'Was the method valid?',
+  blurb: 'Strand iv: controls, errors, repeats, strengths and weaknesses.',
+  cards: [
+    card('l-c6-questions', '🧐', 'The task sheet\'s questions', 'Answer these about your method.', [
+      ['Did you control the variables properly?', 'Food colouring: volume and drop size were controlled.'],
+      ['What errors were in your measurements? Did you meet difficulties?', 'Judging "evenly spread" by eye; the water cooled.'],
+      ['Did you repeat enough times? Was your sample well-chosen?', '3 trials per temperature, close together.'],
+    ], ['Which is a possible error?', ['Judging by eye', '3 close trials', 'Same volume'], 0, 'Judging "evenly spread" by eye is subjective.'],
+    'Controls, errors, repeats, sample.'),
+    card('l-c6-both', '⚖️', 'Both sides', 'Discuss = strengths AND weaknesses, with evidence.', [
+      ['Strength: "The method was fair because the volume was kept the same."', 'The method was valid/fair because ___ was kept the same.'],
+      ['Weakness: "A possible error was the water cooling; this could have made the times longer."', 'Say the error AND its effect.'],
+      ['Reliability: "3 trials were close together, so the results are reliable."', 'Close trials = reliable.'],
+    ], ['A weakness sentence should say…', ['The error and its effect', 'Only "it was bad"', 'The equipment list'], 0, 'A possible error was ___; this could have made the results ___.'],
+    'Strength + weakness + effect.'),
+  ],
+};
+
+const C7: Lesson = {
+  topic: 'C7',
+  title: 'Improvements and extensions',
+  blurb: 'Strand v: how to make it better, and what to test next.',
+  cards: [
+    card('l-c7-improve', '🔧', 'An improvement fixes a problem', 'Start from a weakness you found.', [
+      ['Problem: judging by eye → use a colour sensor or a white card with a colour chart.', 'More accurate.'],
+      ['Problem: the water cooled → keep the beaker in a water bath.', 'Steady temperature.'],
+      ['Say why: "To improve, I would ___, because this would make the results more accurate/reliable."', 'Describe = detail.'],
+    ], ['The water cooled. Best improvement?', ['A water bath', 'A bigger beaker', 'Look harder'], 0, 'A water bath holds the temperature steady.'],
+    'Problem → fix → why it helps.'),
+    card('l-c7-extend', '🚀', 'An extension, and a warning', 'The task sheet has a second question.', [
+      ['"If you had more time, what would you do next?" That is an extension: a further experiment.', 'To extend, I could also test ___.'],
+      ['For a virtual experiment, "do it in real life" needs very strong evidence.', 'Never "because it will be more interesting".'],
+    ], ['Is "do it in real life because it is more fun" OK?', ['No', 'Yes'], 0, 'Only with very strong evidence, never "more fun".'],
+    'Improve AND extend. No "more fun".'),
+  ],
+};
+
+export const lessons: Lesson[] = [D, WORDS, B1, B2, B3, B4, C1, C2, C3, C4, C5, C6, C7];

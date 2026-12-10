@@ -1040,3 +1040,19 @@ textarea:focus { outline: none; border-color: var(--blue); }
 .checklist label.ticked { border-color: var(--green); background: var(--green-soft); }
 .checklist input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--green-dark); }
 .checklist-group { margin: 12px 0 0; font-size: 0.95rem; color: var(--accent-dark); }
+
+/* Rate the answer */
+.rate-answer { margin: 0; padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 14px 14px 0; font-size: 1rem; line-height: 1.45; }
+.rate-bands { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Band ladder */
+.ladder-strand { margin-top: 12px; }
+.ladder-strand h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--accent-dark); }
+.ladder-bands { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ladder-bands button { min-height: 44px; border-radius: 12px; border: 2px solid var(--line); border-bottom-width: 4px; background: #fff; font: inherit; font-weight: 900; color: var(--ink); }
+.ladder-bands button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+.ladder-level { margin-top: 8px; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line); background: #fff; }
+.ladder-level.top { border-color: var(--green); background: var(--green-soft); }
+.ladder-level .band { font-weight: 900; }
+.ladder-level .rubric { font-size: 0.88rem; color: var(--ink-soft); font-style: italic; margin: 2px 0 6px; }
+.ladder-level p { margin: 0; }

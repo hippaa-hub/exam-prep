@@ -1,7 +1,7 @@
 // The question types added for the lab-report pack: sort into boxes, build a sentence, which graph, decimal means.
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
-import type { BuildItem, GraphItem, NumericItem, SortItem } from '../content/types';
+import type { BuildItem, GraphItem, NumericItem, RateItem, SortItem } from '../content/types';
 import { ItemView } from './ItemView';
 
 afterEach(cleanup);
@@ -71,5 +71,25 @@ describe('a mean with decimals', () => {
   it('has no decimal point for whole-number questions', () => {
     render(<ItemView item={{ ...item, decimals: undefined }} locked={false} onResult={vi.fn()} />);
     expect(screen.queryByRole('button', { name: 'decimal point' })).toBeNull();
+  });
+});
+
+describe('rate the answer', () => {
+  const item: RateItem = {
+    id: 'r', type: 'rate', prompt: 'Which band?', answerText: 'My hypothesis was supported.',
+    bands: ['1–2', '3–4', '5–6', '7–8'], band: 1, why: 'Clear, but no reason.',
+  };
+  it('says the right band and why, and lets her skip the "why" box', () => {
+    const onResult = vi.fn();
+    render(<ItemView item={item} locked={false} onResult={onResult} />);
+    expect(screen.getByRole('button', { name: 'Check' })).toHaveProperty('disabled', true);
+    fireEvent.click(screen.getByRole('button', { name: '7–8' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(last(onResult)).toEqual(['wrong', 'You chose 7–8. It is 3–4: Clear, but no reason.']);
+    cleanup();
+    render(<ItemView item={item} locked={false} onResult={onResult} />);
+    fireEvent.click(screen.getByRole('button', { name: '3–4' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(last(onResult)).toEqual(['right', 'Clear, but no reason.']);
   });
 });
