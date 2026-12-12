@@ -1,3 +1,4 @@
+import { SayIt } from './SayEs';
 import { useEffect, useState } from 'react';
 import type { DateKey, Pack } from '../content/types';
 import { conceptsOf, itemsOf } from '../content/types';
@@ -522,6 +523,10 @@ function ReviewCards({ review, packId }: { review: NonNullable<Pack['review']>; 
                   ? <span className="review-answer">{r.a}</span>
                   : <span className="review-hint">Say your answer, then tap to see the answer</span>}
               </button>
+              <div className="review-say">
+                <SayIt text={r.q} label="Question" />
+                {open.has(i) && <SayIt text={r.a} label="Answer" />}
+              </div>
               {open.has(i) && (
                 <div className="review-marks">
                   <button type="button" className={`btn small${known[i] ? ' primary' : ''}`} onClick={() => mark(i, true)}>✓ I knew it</button>

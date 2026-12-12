@@ -1087,3 +1087,17 @@ textarea:focus { outline: none; border-color: var(--blue); }
 .week-when { font-weight: 700; }
 .week-what { color: #555; }
 .week-tag { margin-left: auto; font-size: .8rem; font-weight: 700; color: #d4203a; }
+
+/* Hear every Spanish word: tap a word, or 🔊 for the whole sentence (Spanish packs only). */
+.say-word { cursor: pointer; border-bottom: 2px dotted #e8919f; border-radius: 2px; }
+.say-word:hover, .say-word:focus-visible { background: #ffe3e7; outline: none; }
+.say-word:active { background: #ffc7cf; }
+.say-btn { display: inline-flex; align-items: center; gap: 4px; border: 2px solid #f3c4cb; background: #fff4f5; border-radius: 999px; padding: 4px 9px; font-size: 1rem; line-height: 1.2; cursor: pointer; vertical-align: middle; color: #b3182f; font-weight: 700; }
+.say-btn:active { background: #ffc7cf; }
+.say-label { font-size: .85rem; }
+.option-line { display: flex; align-items: stretch; gap: 8px; }
+.option-line > .option { flex: 1; min-width: 0; }
+.option-line > .say-btn { flex: 0 0 auto; border-radius: 14px; padding: 0 12px; }
+.pair .option-line { flex-direction: column; }
+.pair .option-line > .say-btn { padding: 6px; justify-content: center; }
+.review-say { display: flex; gap: 8px; padding: 6px 12px 0; }

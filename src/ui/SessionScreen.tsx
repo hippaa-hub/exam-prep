@@ -1,4 +1,5 @@
 // Runs one session: a question, the teacher's wording straight after it, then the next question.
+import { Es } from './SayEs';
 import { answersInEnglish } from './speech';
 import { useEffect, useRef, useState } from 'react';
 import type { SessionSpec } from '../App';
@@ -129,7 +130,7 @@ export function SessionScreen({ spec, pack, items, mistakeCount, isNew, onAnswer
   const simple = simpleWords(pack, item);
   const examples = examplesFor(pack, item);
   const exampleLine = examples && examples.length > 0 && (
-    <p className="example-line"><em>{examples.length === 1 ? 'Example: ' : 'Examples: '}</em>{examples.join(' · ')}</p>
+    <p className="example-line"><em>{examples.length === 1 ? 'Example: ' : 'Examples: '}</em>{examples.map((e, i) => <span key={e}>{i > 0 && ' · '}<Es text={e} say /></span>)}</p>
   );
 
   return (
@@ -183,24 +184,24 @@ export function SessionScreen({ spec, pack, items, mistakeCount, isNew, onAnswer
               {why.chosen && (
                 <div className="why not">
                   <span>Why not "{why.chosen}"?</span>
-                  <p>{why.whyNot}</p>
+                  <p><Es text={why.whyNot ?? ""} /></p>
                 </div>
               )}
               <div className="why yes">
                 <span>{right ? 'Why is that right?' : `Why "${why.correct}"?`}</span>
-                {simple && <p>{simple}</p>}
+                {simple && <p><Es text={simple} /></p>}
                 {exampleLine}
                 {why.whyRight && (
                   <p className={simple ? 'teacher-words' : undefined}>
-                    {simple && <em>{answersInEnglish() ? 'Your teacher\'s words: ' : 'Remember: '}</em>}{why.whyRight}
+                    {simple && <em>{answersInEnglish() ? 'Your teacher\'s words: ' : 'Remember: '}</em>}<Es text={why.whyRight} />
                   </p>
                 )}
               </div>
             </div>
           ) : (
             <div className="why-list">
-              {simple && <div className="why yes"><span>In simple words</span><p>{simple}</p>{exampleLine}</div>}
-              {item.explain && <p className="feedback-explain">{simple && <em>{answersInEnglish() ? 'Your teacher\'s words: ' : 'Remember: '}</em>}{item.explain}</p>}
+              {simple && <div className="why yes"><span>In simple words</span><p><Es text={simple} /></p>{exampleLine}</div>}
+              {item.explain && <p className="feedback-explain">{simple && <em>{answersInEnglish() ? 'Your teacher\'s words: ' : 'Remember: '}</em>}<Es text={item.explain} /></p>}
             </div>
           )}
           <button type="button" className="btn primary" onClick={next} autoFocus>Continue</button>

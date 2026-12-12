@@ -16,6 +16,7 @@ import { FillRows, type FillRow } from './FillRows';
 import { MiniGraph } from './MiniGraph';
 import { IdeaVerdict } from './IdeaVerdict';
 import { ListenRow } from './ListenRow';
+import { Es, SayIt } from './SayEs';
 import { SimpleBox, spokenHelp } from './SimpleBox';
 import { play } from './sound';
 import { answersInEnglish, readAloudOn, speak, stopSpeaking } from './speech';
@@ -90,8 +91,8 @@ function Prompt({ text, kicker }: { text: string; kicker?: string }) {
   return (
     <div className="prompt">
       {kicker && <div className="kicker">{kicker}</div>}
-      <h2>{first}</h2>
-      {rest.length > 0 && <blockquote>{rest.join(' ')}</blockquote>}
+      <h2><Es text={first} say /></h2>
+      {rest.length > 0 && <blockquote><Es text={rest.join(' ')} /></blockquote>}
     </div>
   );
 }
@@ -109,7 +110,7 @@ function ListenBox({ text, locked }: { text: string; locked: boolean }) {
         <button type="button" className="btn" onClick={() => play(0.6)}>🐢 Slower</button>
       </div>
       {!locked && <p className="muted small">Listen first, then answer. You can listen as many times as you like. The words appear after you answer.</p>}
-      {locked && <blockquote className="listen-text"><strong>What you heard: </strong>{text}</blockquote>}
+      {locked && <blockquote className="listen-text"><strong>What you heard: </strong><Es text={text} /></blockquote>}
     </div>
   );
 }
@@ -150,10 +151,13 @@ function ChoiceView({ item, locked, onResult }: ViewProps<ChoiceItem>) {
       <Prompt text={item.prompt} kicker={item.set ? SET_KICKER[item.set] : undefined} />
       <div className="options" role="group" aria-label="Answers">
         {order.map((i) => (
-          <button key={i} type="button" className={optionClass(i, picked, item.answer, locked)}
-            disabled={locked} aria-pressed={i === picked} onClick={() => pick(i)}>
-            {item.options[i]}
-          </button>
+          <div key={i} className="option-line">
+            <button type="button" className={optionClass(i, picked, item.answer, locked)}
+              disabled={locked} aria-pressed={i === picked} onClick={() => pick(i)}>
+              {item.options[i]}
+            </button>
+            <SayIt text={item.options[i]} />
+          </div>
         ))}
       </div>
       {twoStep && picked !== null && (
@@ -183,13 +187,16 @@ function PairView({ item, locked, onResult }: ViewProps<PairItem>) {
     <div className="item">
       {item.listen && <ListenBox text={item.listen} locked={locked} />}
       <div className="kicker">This or that?</div>
-      <div className="statement">{item.prompt}</div>
+      <div className="statement"><Es text={item.prompt} say /></div>
       <div className="pair" role="group" aria-label="Answers">
         {item.options.map((label, i) => (
-          <button key={label} type="button" className={optionClass(i, picked, item.answer, locked)}
-            disabled={locked} aria-pressed={i === picked} onClick={() => pick(i)}>
-            {label}
-          </button>
+          <div key={label} className="option-line">
+            <button type="button" className={optionClass(i, picked, item.answer, locked)}
+              disabled={locked} aria-pressed={i === picked} onClick={() => pick(i)}>
+              {label}
+            </button>
+            <SayIt text={label} />
+          </div>
         ))}
       </div>
     </div>

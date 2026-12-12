@@ -1,4 +1,5 @@
 // "In simple words": the plain explanation shown beside the teacher's wording, with a few short examples.
+import { Es } from './SayEs';
 
 interface Props {
   simple?: string;
@@ -12,14 +13,14 @@ export function SimpleBox({ simple, examples }: Props) {
       {simple && (
         <>
           <span>In simple words</span>
-          <p>{simple}</p>
+          <p><Es text={simple} /></p>
         </>
       )}
       {examples && examples.length > 0 && (
         <>
           <span>{examples.length === 1 ? 'Example' : 'Examples'}</span>
           <ul className="examples">
-            {examples.map((e) => <li key={e}>{e}</li>)}
+            {examples.map((e) => <li key={e}><Es text={e} say /></li>)}
           </ul>
         </>
       )}
