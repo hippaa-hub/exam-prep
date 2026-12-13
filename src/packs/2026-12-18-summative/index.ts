@@ -17,7 +17,7 @@ const only = <T,>(byId: Record<string, T>): Record<string, T> => Object.fromEntr
 export const pack: Pack = {
   id: '2026-12-18-summative',
   subject: 'Spanish',
-  title: 'Unit 2 summative (Friday): listening and speaking',
+  title: 'Summative 2 (Unit 2): listening and speaking',
   date: '2026-12-18',
   time: '13:30',
   language: 'es-ES',

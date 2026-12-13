@@ -11,7 +11,7 @@ import { examples, simple } from './why';
 export const pack: Pack = {
   id: '2026-12-15-summative',
   subject: 'Spanish',
-  title: 'Unit 2 summatives: listening and speaking',
+  title: 'Summative 1 (Unit 2): listening and speaking',
   date: '2026-12-15',
   time: '15:20',
   language: 'es-ES',

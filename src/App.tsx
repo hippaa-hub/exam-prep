@@ -156,6 +156,13 @@ export function App({ store = idbStore, packs = allPacks, now = () => new Date()
   }, [store]);
 
   const pack = useMemo(() => pickPack(packs, today, preview ? undefined : clock), [packs, today, preview, clock]);
+  // The tests still to come in this app, from the one Home is about onwards (for the list on Home).
+  const week = useMemo(() => (pack
+    ? packs.filter((p) => p.subject === pack.subject && p.date >= pack.date && p.date <= addDays(pack.date, 14))
+      .filter((p) => p.date > pack.date || p.id === pack.id || (p.time ?? '') > (pack.time ?? ''))
+      .sort((x, y) => (x.date + (x.time ?? '')).localeCompare(y.date + (y.time ?? '')))
+      .map((p) => ({ id: p.id, title: p.title, date: p.date, time: p.time }))
+    : []), [packs, pack]);
   // The microphone and the reading voice follow the pack's language (Spanish for the Spanish pack).
   setAnswerLanguage(pack?.language);
 
@@ -756,6 +763,7 @@ export function App({ store = idbStore, packs = allPacks, now = () => new Date()
             today={today}
             when={when}
             ring={packRing(pack, progress, save.sessions)}
+            week={week}
             name={saved.settings.name}
             tasks={tasks}
             finished={finished}

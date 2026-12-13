@@ -69,6 +69,8 @@ interface Props {
   onPractise?: () => void;
   /** A daily-journey pack: what today can really reach (only the things in today's tasks or met before). */
   reach?: { percent: number; left: number };
+  /** Every test still to come in this app, nearest first, when there is more than one (Spanish: three in one week). */
+  week?: { id: string; title: string; date: string; time?: string }[];
   /** The optional bonus round: how many things can still earn a step today. Left out, no bonus round. */
   bonus?: { left: number; start: () => void };
   /** The word under the ring's percentage ("ready", or "learned"). */
@@ -125,9 +127,15 @@ function lolaSays(plan: TodayPlan, tasks: Task[], finished: boolean, name: strin
   return { text: `Task ${doneCount + 1} of ${tasks.length}. ${next.tip}`, mood: next.kind === 'fix' ? 'think' : 'happy' };
 }
 
+/** '13:40' → '1:40 PM' */
+function clockText(time: string): string {
+  const [h, m] = time.split(':').map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+}
+
 export function Home({
   pack, plan, progress, points, today, when, ring, name, tasks, finished, daysDone, tomorrow, showGuideHint, preview = false, glossaryWords = 0, glossaryDone = false, onGlossary,
-  badges = [], badgesSeen, onBadgesSeen, muted = false, onMute, onDayDone, onTask, ahead, catchUp, onToolkit, onExtra, onPractise, onGuide, onParent, ringWord, reach, bonus,
+  badges = [], badgesSeen, onBadgesSeen, muted = false, onMute, onDayDone, onTask, ahead, catchUp, onToolkit, onExtra, onPractise, onGuide, onParent, ringWord, reach, bonus, week = [],
 }: Props) {
   const ready = ring;
   const cd = countdown(plan.daysToGo);
@@ -220,7 +228,7 @@ export function Home({
         <div className="countdown-row">
           <div className="countdown">
             <div className="countdown-main"><strong>{cd.big}</strong><span>{cd.small}</span></div>
-            <small>Exam: {formatLong(pack.date)}</small>
+            <small>Exam: {formatLong(pack.date)}{pack.time ? `, ${clockText(pack.time)}` : ''}</small>
           </div>
           <Ring value={ready} size={84} word={ringWord} />
         </div>
@@ -232,6 +240,21 @@ export function Home({
           </p>
         )}
       </section>
+      {week.length > 1 && (
+        <section className="card week-card" aria-label="Your tests">
+          <h3>Your {pack.subject} tests</h3>
+          <ol className="week-list">
+            {week.map((t) => (
+              <li key={t.id} className={t.id === pack.id ? 'week-now' : ''}>
+                <span className="week-when">{formatLong(t.date)}{t.time ? `, ${clockText(t.time)}` : ''}</span>
+                <span className="week-what">{t.title}</span>
+                {t.id === pack.id && <span className="week-tag">Practising now</span>}
+              </li>
+            ))}
+          </ol>
+          <p className="muted small">After each test the app moves on to the next one by itself.</p>
+        </section>
+      )}
 
       <div className="hero">
         <Mascot mood={lola.mood} size={104} animate={lola.mood === 'wave'} />
