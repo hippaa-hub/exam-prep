@@ -20,7 +20,7 @@ export interface CheckResult {
 export const MIN_WORDS = 3;
 
 export function wordsOf(text: string): string[] {
-  return text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s'-]/g, ' ').replace(/['-]/g, '').split(/\s+/).filter(Boolean);
+  return text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s'-]/g, ' ').replace(/['-]/g, '').split(/\s+/).filter(Boolean);
 }
 
 export function hasEnoughWords(text: string): boolean {

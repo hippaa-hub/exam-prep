@@ -29,8 +29,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           # The same code is also published as its own sites: hippaa-hub.github.io/maths-prep/ (only the maths app)
-          # hippaa-hub.github.io/exam-prepSCI/ (only the science app) and hippaa-hub.github.io/exam-prepHIS/ (only History of Georgia).
-          path: ${{ github.repository == 'hippaa-hub/maths-prep' && 'dist/maths' || github.repository == 'hippaa-hub/exam-prepSCI' && 'dist/science' || github.repository == 'hippaa-hub/exam-prepHIS' && 'dist/history' || 'dist' }}
+          # hippaa-hub.github.io/exam-prepSCI/ (only the science app) hippaa-hub.github.io/exam-prepHIS/ (only History of Georgia) hippaa-hub.github.io/exam-prepSPA/ (only Spanish) and hippaa-hub.github.io/exam-prepIS/ (only the I&S governed test).
+          path: ${{ github.repository == 'hippaa-hub/maths-prep' && 'dist/maths' || github.repository == 'hippaa-hub/exam-prepSCI' && 'dist/science' || github.repository == 'hippaa-hub/exam-prepHIS' && 'dist/history' || github.repository == 'hippaa-hub/exam-prepSPA' && 'dist/spanish' || github.repository == 'hippaa-hub/exam-prepIS' && 'dist/societies' || 'dist' }}
   deploy:
     needs: build
     runs-on: ubuntu-latest

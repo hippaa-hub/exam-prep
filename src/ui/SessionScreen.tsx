@@ -1,4 +1,5 @@
 // Runs one session: a question, the teacher's wording straight after it, then the next question.
+import { answersInEnglish } from './speech';
 import { useEffect, useRef, useState } from 'react';
 import type { SessionSpec } from '../App';
 import type { Item, ItemId, Pack } from '../content/types';
@@ -191,7 +192,7 @@ export function SessionScreen({ spec, pack, items, mistakeCount, isNew, onAnswer
                 {exampleLine}
                 {why.whyRight && (
                   <p className={simple ? 'teacher-words' : undefined}>
-                    {simple && <em>Your teacher's words: </em>}{why.whyRight}
+                    {simple && <em>{answersInEnglish() ? 'Your teacher\'s words: ' : 'Remember: '}</em>}{why.whyRight}
                   </p>
                 )}
               </div>
@@ -199,7 +200,7 @@ export function SessionScreen({ spec, pack, items, mistakeCount, isNew, onAnswer
           ) : (
             <div className="why-list">
               {simple && <div className="why yes"><span>In simple words</span><p>{simple}</p>{exampleLine}</div>}
-              {item.explain && <p className="feedback-explain">{simple && <em>Your teacher's words: </em>}{item.explain}</p>}
+              {item.explain && <p className="feedback-explain">{simple && <em>{answersInEnglish() ? 'Your teacher\'s words: ' : 'Remember: '}</em>}{item.explain}</p>}
             </div>
           )}
           <button type="button" className="btn primary" onClick={next} autoFocus>Continue</button>

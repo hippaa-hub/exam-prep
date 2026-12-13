@@ -2,6 +2,7 @@
 // It uses the phone's own speech recognition (Apple or Google), so it needs internet and the
 // microphone permission. Where a phone does not offer it, the keyboard's microphone key does the same job.
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { answerLanguage } from './speech';
 
 /* The browser's speech recognition, which has no standard TypeScript types. */
 interface SpeechResultList { length: number; [i: number]: { isFinal: boolean; 0: { transcript: string } } }
@@ -70,7 +71,7 @@ export function DictationBox({ value, onChange, label, placeholder, rows = 4, re
     if (!Ctor) return;
     setError('');
     const r = new Ctor();
-    r.lang = 'en-GB';
+    r.lang = answerLanguage(); // Spanish for the Spanish pack, British English otherwise
     r.continuous = true;
     r.interimResults = true;
     before.current = value;

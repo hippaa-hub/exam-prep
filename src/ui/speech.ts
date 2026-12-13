@@ -92,6 +92,30 @@ if (speechAvailable()) {
   window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
 }
 
+// The language of the current pack's answers (Pack.language). The Spanish pack reads and listens in Spanish.
+let answerLang = 'en-GB';
+/** Set by the app when it picks the pack. */
+export function setAnswerLanguage(lang: string | undefined): void {
+  answerLang = lang ?? 'en-GB';
+}
+export function answerLanguage(): string {
+  return answerLang;
+}
+/** True when the answers are in English (every pack except the Spanish one). */
+export function answersInEnglish(): boolean {
+  return /^en/i.test(answerLang);
+}
+
+const SPANISH_WOMEN = /m[oó]nica|marisol|paulina|helena|laura|elvira|lucia|luc[ií]a|google espa[nñ]ol/i;
+/** A voice for another language: that language from Spain first (es-ES), a woman's voice first. */
+export function pickVoiceFor<V extends VoiceLike>(voices: readonly V[], lang: string): V | undefined {
+  const base = lang.slice(0, 2).toLowerCase();
+  const exact = lang.replace('_', '-').toLowerCase();
+  const fits = voices.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(base) && !NOVELTY.test(v.name));
+  const score = (v: V) => (v.lang.replace('_', '-').toLowerCase() === exact ? 0 : 2) + (SPANISH_WOMEN.test(v.name) ? 0 : 1);
+  return [...fits].sort((a, b) => score(a) - score(b))[0];
+}
+
 /** Speaks the text in Nicky's voice, or else Samantha's or another woman's voice the phone has. */
 export function speak(text: string): void {
   if (!speechAvailable()) return;
@@ -101,6 +125,15 @@ export function speak(text: string): void {
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'en-GB';
   u.rate = 0.95;
+  if (!answersInEnglish()) {
+    // Spanish: a Spanish voice, a little slower, so she can copy it.
+    u.lang = answerLang;
+    u.rate = 0.85;
+    const v = pickVoiceFor(voices, answerLang);
+    if (v) u.voice = v;
+    synth.speak(u);
+    return;
+  }
   const voice = pickVoice(voices);
   if (voice) {
     u.voice = voice;

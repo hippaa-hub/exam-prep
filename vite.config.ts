@@ -30,7 +30,11 @@ export default defineConfig(({ mode }) => {
   const science = mode === 'science';
   // A fourth app, "exam-prepHIS" (Jenia, 5 Dec): `vite build --mode history`, only the History of Georgia test, terracotta icon.
   const history = mode === 'history';
-  const icon = (name: string) => (maths ? `maths-${name}` : science ? `science-${name}` : history ? `history-${name}` : name);
+  // A fifth app, "exam-prepSPA" (Jenia, 13 Dec): `vite build --mode spanish`, only the Spanish speaking test, red icon.
+  const spanish = mode === 'spanish';
+  // A sixth app, "exam-prepIS" (Jenia, 13 Dec): `vite build --mode societies`, only the I&S "How Are Societies Governed?" test, teal icon.
+  const societies = mode === 'societies';
+  const icon = (name: string) => (maths ? `maths-${name}` : science ? `science-${name}` : history ? `history-${name}` : spanish ? `spanish-${name}` : societies ? `societies-${name}` : name);
   return {
   plugins: [
     react(),
@@ -54,7 +58,19 @@ export default defineConfig(({ mode }) => {
               .replace('content="#5b5bd6"', 'content="#b5651d"')
               .replace(/\.\/apple-touch-icon\.png/g, './history-apple-touch-icon.png')
               .replace(/\.\/icon-192\.png/g, './history-icon-192.png')
-            : html),
+            : spanish
+              ? html.replace(/<title>[^<]*<\/title>/, '<title>exam-prepSPA</title>')
+                .replace('content="Exam Prep"', 'content="exam-prepSPA"')
+                .replace('content="#5b5bd6"', 'content="#d4203a"')
+                .replace(/\.\/apple-touch-icon\.png/g, './spanish-apple-touch-icon.png')
+                .replace(/\.\/icon-192\.png/g, './spanish-icon-192.png')
+              : societies
+                ? html.replace(/<title>[^<]*<\/title>/, '<title>exam-prepIS</title>')
+                  .replace('content="Exam Prep"', 'content="exam-prepIS"')
+                  .replace('content="#5b5bd6"', 'content="#0e7490"')
+                  .replace(/\.\/apple-touch-icon\.png/g, './societies-apple-touch-icon.png')
+                  .replace(/\.\/icon-192\.png/g, './societies-icon-192.png')
+                : html),
     },
     maths && {
       name: 'repair-old-main-copies',
@@ -67,16 +83,16 @@ export default defineConfig(({ mode }) => {
       registerType: 'autoUpdate',
       includeAssets: [icon('icon-192.png'), icon('icon-512.png'), icon('apple-touch-icon.png')],
       manifest: {
-        id: maths ? 'prep-exam-maths' : science ? 'exam-prep-sci' : history ? 'exam-prep-his' : 'exam-prep',
-        name: maths ? 'Prep Exam Maths' : science ? 'exam-prepSCI' : history ? 'exam-prepHIS' : "Adele's Exam Prep",
-        short_name: maths ? 'Prep Exam Maths' : science ? 'exam-prepSCI' : history ? 'exam-prepHIS' : 'Exam Prep',
-        description: maths ? 'Get ready for the maths test, a little every day.' : science ? 'Get ready for the science test, a little every day.' : history ? 'Get ready for the History of Georgia test, a little every day.' : 'Revise for the next exam, ten minutes a day.',
+        id: maths ? 'prep-exam-maths' : science ? 'exam-prep-sci' : history ? 'exam-prep-his' : spanish ? 'exam-prep-spa' : societies ? 'exam-prep-is' : 'exam-prep',
+        name: maths ? 'Prep Exam Maths' : science ? 'exam-prepSCI' : history ? 'exam-prepHIS' : spanish ? 'exam-prepSPA' : societies ? 'exam-prepIS' : "Adele's Exam Prep",
+        short_name: maths ? 'Prep Exam Maths' : science ? 'exam-prepSCI' : history ? 'exam-prepHIS' : spanish ? 'exam-prepSPA' : societies ? 'exam-prepIS' : 'Exam Prep',
+        description: maths ? 'Get ready for the maths test, a little every day.' : science ? 'Get ready for the science test, a little every day.' : history ? 'Get ready for the History of Georgia test, a little every day.' : spanish ? 'Get ready for the Spanish speaking test.' : societies ? 'Get ready for the I&S test: how societies are governed.' : 'Revise for the next exam, ten minutes a day.',
         start_url: './',
         scope: './',
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#f6f5fb',
-        theme_color: maths ? '#ff8a00' : science ? '#1f9d55' : history ? '#b5651d' : '#5b5bd6',
+        theme_color: maths ? '#ff8a00' : science ? '#1f9d55' : history ? '#b5651d' : spanish ? '#d4203a' : societies ? '#0e7490' : '#5b5bd6',
         icons: [
           { src: icon('icon-192.png'), sizes: '192x192', type: 'image/png' },
           { src: icon('icon-512.png'), sizes: '512x512', type: 'image/png' },
@@ -89,15 +105,17 @@ export default defineConfig(({ mode }) => {
         // The maths app never shows the science games, so it does not download their pictures for offline use.
         ...(maths ? { globIgnores: [...JSON.parse(readFileSync(new URL('./tools/old-main-assets.json', import.meta.url), 'utf8')).names.map((n: string) => `assets/${n}`), 'art/**', 'img/**'] }
           // The history app keeps only its own pictures for offline use (h-*, g-*), not the science games' art.
+          : spanish ? { globPatterns: ['**/*.{js,css,html,png,svg,woff2}', 'assets/*.webp', 'avatar/**'] }
+          : societies ? { globPatterns: ['**/*.{js,css,html,png,svg,woff2}', 'assets/*.webp', 'avatar/**'] }
           : history ? { globPatterns: ['**/*.{js,css,html,png,svg,woff2}', 'assets/*.webp', 'avatar/**', 'img/h-*.webp', 'img/g-*.webp'] }
             : science ? { globIgnores: ['img/h-*', 'img/g-*'] }
-              : { navigateFallbackDenylist: [/\/maths\//, /\/science\//, /\/history\//], globIgnores: ['maths/**', 'science/**', 'history/**', 'img/h-*', 'img/g-*'] }),
+              : { navigateFallbackDenylist: [/\/maths\//, /\/science\//, /\/history\//, /\/spanish\//, /\/societies\//], globIgnores: ['maths/**', 'science/**', 'history/**', 'spanish/**', 'societies/**', 'img/h-*', 'img/g-*'] }),
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },
     }),
   ],
   base: './',
-  build: maths ? { outDir: 'dist/maths', emptyOutDir: true } : science ? { outDir: 'dist/science', emptyOutDir: true } : history ? { outDir: 'dist/history', emptyOutDir: true } : {},
+  build: maths ? { outDir: 'dist/maths', emptyOutDir: true } : science ? { outDir: 'dist/science', emptyOutDir: true } : history ? { outDir: 'dist/history', emptyOutDir: true } : spanish ? { outDir: 'dist/spanish', emptyOutDir: true } : societies ? { outDir: 'dist/societies', emptyOutDir: true } : {},
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

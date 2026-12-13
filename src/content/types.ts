@@ -462,6 +462,11 @@ export interface Pack {
   /** The pretend mini-lab on Home: run trials, raw table, means, graph, pattern (another IDPV than the test's). */
   minilab?: { title: string; intro: string };
   ladder?: { title: string; intro: string; bands: string[]; strands: { strand: string; rubric: string[]; levels: string[] }[] };
+  /**
+   * The language the answers are in, for the microphone and the reading voice (for example 'es-ES').
+   * Left out, everything is British English.
+   */
+  language?: string;
   /** Questions and answers to read on a free day (`rest`): the teacher's own questions, no test. */
   review?: { title: string; intro: string; items: { q: string; a: string }[] };
 }

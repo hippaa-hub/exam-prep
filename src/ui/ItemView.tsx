@@ -18,7 +18,7 @@ import { IdeaVerdict } from './IdeaVerdict';
 import { ListenRow } from './ListenRow';
 import { SimpleBox, spokenHelp } from './SimpleBox';
 import { play } from './sound';
-import { readAloudOn, speak, stopSpeaking } from './speech';
+import { answersInEnglish, readAloudOn, speak, stopSpeaking } from './speech';
 
 interface ViewProps<T extends Item> {
   item: T;
@@ -361,7 +361,8 @@ function ShortView({ item, locked, onResult, onCommit, simple, examples, fresh }
   const [checked, setChecked] = useState(false);
   const [shown, setShown] = useState(false);
   const [aloud, setAloud] = useState(readAloudOn);
-  const modelText = `The teacher's wording. ${item.model}${spokenHelp(simple, examples)}`;
+  // A Spanish answer is read in Spanish, alone: no English around it.
+  const modelText = answersInEnglish() ? `The teacher's wording. ${item.model}${spokenHelp(simple, examples)}` : item.model;
 
   useEffect(() => stopSpeaking, []);
 
@@ -370,7 +371,7 @@ function ShortView({ item, locked, onResult, onCommit, simple, examples, fresh }
     setChecked(true);
     play(outcomeOfTicks(item, checkIdeas(text, item.ideas).found));
     // The app says the verdict, then reads the teacher's wording.
-    if (aloud) speak(`${verdictSentence(item, checkIdeas(text, item.ideas).found)} ${modelText}`);
+    if (aloud) speak(answersInEnglish() ? `${verdictSentence(item, checkIdeas(text, item.ideas).found)} ${modelText}` : modelText);
   };
   const show = () => {
     onCommit?.();
@@ -383,7 +384,7 @@ function ShortView({ item, locked, onResult, onCommit, simple, examples, fresh }
       <div className="item">
         <Prompt text={item.prompt} kicker="Say it or write it" />
         <FirstLookOrNotYet fresh={fresh} />
-        <div className="teacher"><span>The teacher's wording</span>{item.model}</div>
+        <div className="teacher"><span>{answersInEnglish() ? 'The teacher\'s wording' : 'An example answer (use your own family)'}</span>{item.model}</div>
         <SimpleBox simple={simple} examples={examples} />
         <ListenRow text={modelText} aloud={aloud} onAloud={setAloud} />
         <button type="button" className="btn primary" disabled={locked} onClick={() => onResult('wrong', undefined, true)}>Continue</button>
@@ -395,7 +396,7 @@ function ShortView({ item, locked, onResult, onCommit, simple, examples, fresh }
     <div className="item">
       <Prompt text={item.prompt} kicker="Say it or write it" />
       <DictationBox value={text} onChange={setText} readOnly={checked} rows={5} label="Your answer"
-        placeholder="Answer in full sentences, as you will in the test." />
+        placeholder={answersInEnglish() ? 'Answer in full sentences, as you will in the test.' : 'Tap the microphone and answer in Spanish, in full sentences.'} />
       {!checked ? (
         <>
           <button type="button" className="btn primary" disabled={!hasEnoughWords(text)} onClick={check}>
@@ -405,7 +406,7 @@ function ShortView({ item, locked, onResult, onCommit, simple, examples, fresh }
         </>
       ) : (
         <>
-          <IdeaVerdict ideas={item.ideas} need={item.need} text={text} modelLabel="The teacher's wording" model={item.model}
+          <IdeaVerdict ideas={item.ideas} need={item.need} text={text} modelLabel={answersInEnglish() ? 'The teacher\'s wording' : 'An example answer (use your own family)'} model={item.model}
             simple={simple} examples={examples} onDone={(outcome) => onResult(outcome)} disabled={locked} />
           <ListenRow text={modelText} aloud={aloud} onAloud={setAloud} />
         </>

@@ -32,6 +32,7 @@ import { ParentGate } from './ui/ParentGate';
 import { Practise } from './ui/Practise';
 import { SessionScreen } from './ui/SessionScreen';
 import { setMuted } from './ui/sound';
+import { setAnswerLanguage } from './ui/speech';
 import { TabBar, type Tab } from './ui/TabBar';
 import { TableScreen } from './ui/TableScreen';
 import { WorldScreen } from './ui/adventure/WorldScreen';
@@ -144,6 +145,8 @@ export function App({ store = idbStore, packs = allPacks, now = () => new Date()
   }, [store]);
 
   const pack = useMemo(() => pickPack(packs, today), [packs, today]);
+  // The microphone and the reading voice follow the pack's language (Spanish for the Spanish pack).
+  setAnswerLanguage(pack?.language);
 
   // The sound switch is saved with her settings.
   const soundsOff = saved?.settings.muted ?? false;

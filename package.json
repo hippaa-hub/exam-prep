@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build && vite build --mode maths && vite build --mode science && vite build --mode history",
+    "build": "vite build && vite build --mode maths && vite build --mode science && vite build --mode history && vite build --mode spanish && vite build --mode societies",
     "dev:science": "vite --host --mode science",
     "dev:maths": "vite --host --mode maths",
+    "dev:spanish": "vite --host --mode spanish",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

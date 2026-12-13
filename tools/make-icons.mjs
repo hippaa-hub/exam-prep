@@ -8,6 +8,8 @@ const VIOLET = [0x5b, 0x5b, 0xd6];
 const ORANGE = [0xff, 0x8a, 0x00];
 const GREEN = [0x1f, 0x9d, 0x55]; // exam-prepSCI, the science app
 const TERRA = [0xb5, 0x65, 0x1d]; // exam-prepHIS, the History of Georgia app
+const RED = [0xd4, 0x20, 0x3a]; // exam-prepSPA, the Spanish app
+const TEAL = [0x0e, 0x74, 0x90]; // exam-prepIS, the I&S governed app
 const RING = [0xff, 0xff, 0xff];
 
 const crcTable = (() => {
@@ -97,4 +99,8 @@ for (const [name, size] of [['icon-192.png', 192], ['icon-512.png', 512], ['appl
   console.log('wrote public/science-' + name);
   writeFileSync(new URL(`../public/history-${name}`, import.meta.url), png(size, TERRA));
   console.log('wrote public/history-' + name);
+  writeFileSync(new URL(`../public/spanish-${name}`, import.meta.url), png(size, RED));
+  console.log('wrote public/spanish-' + name);
+  writeFileSync(new URL(`../public/societies-${name}`, import.meta.url), png(size, TEAL));
+  console.log('wrote public/societies-' + name);
 }
