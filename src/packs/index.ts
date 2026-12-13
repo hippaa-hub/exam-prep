@@ -8,8 +8,10 @@ import { pack as history } from './2026-12-15-history';
 import { pack as diffusion } from './2026-12-17-diffusion';
 import { pack as governed } from './2026-12-16-governed';
 import { pack as habla } from './2026-12-14-habla';
+import { pack as summative15 } from './2026-12-15-summative';
+import { pack as summative18 } from './2026-12-18-summative';
 
-const all: Pack[] = [societies, algebra, monarchyDemocracy, science, history, governed, diffusion, habla];
+const all: Pack[] = [societies, algebra, monarchyDemocracy, science, history, governed, diffusion, habla, summative15, summative18];
 
 /** The Spanish pack lives only in its own app (exam-prepSPA, --mode spanish), so it never pushes another test off the main Home. */
 const notSpanish = all.filter((p) => p.subject !== 'Spanish');

@@ -15,6 +15,7 @@ export const pack: Pack = {
   subject: 'Spanish',
   title: '¡Habla de tu familia! The speaking test',
   date: '2026-12-14',
+  time: '13:40',
   language: 'es-ES',
   criteria: ['C: speaking'],
   // One evening: longer rounds, so a steady learner can fill the ring before the test (like the algebra pack).

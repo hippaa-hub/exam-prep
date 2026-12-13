@@ -1072,3 +1072,9 @@ textarea:focus { outline: none; border-color: var(--blue); }
 .lab-mean .btn.small { min-height: 32px; padding: 2px 8px; font-size: 0.8rem; align-self: center; }
 .lab-hint { color: var(--ink-soft); margin: 4px 0 0; }
 .mini-lab .btn.primary { margin-top: 6px; width: 100%; }
+
+/* Listening questions (Spanish pack): play buttons above the question; the words show after answering. */
+.listen-box { background: #fff4f5; border: 2px solid #f3c4cb; border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; }
+.listen-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.listen-buttons .btn { width: auto; flex: 1 1 140px; margin: 0; }
+.listen-text { margin: 8px 0 0; font-size: 1.05rem; line-height: 1.5; }

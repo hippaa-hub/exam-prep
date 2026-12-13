@@ -70,10 +70,21 @@ export function daysToGo(pack: Pack, today: DateKey): number {
 }
 
 /** The pack to show on Home: the nearest upcoming exam, or else the most recent past one. */
-export function pickPack(packs: readonly Pack[], today: DateKey): Pack | undefined {
-  const upcoming = packs.filter((p) => p.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+/**
+ * The test Home is about: the nearest one from today on. With `now` ('HH:MM', only for the real today), a test
+ * that started more than an hour ago is over, so the next one is shown (two Spanish tests in one week).
+ */
+export function pickPack(packs: readonly Pack[], today: DateKey, now?: string): Pack | undefined {
+  const over = (p: Pack) => p.date === today && !!p.time && !!now && now >= hourAfter(p.time);
+  const upcoming = packs.filter((p) => p.date >= today && !over(p)).sort((a, b) => a.date.localeCompare(b.date));
   if (upcoming.length > 0) return upcoming[0];
   return [...packs].sort((a, b) => b.date.localeCompare(a.date))[0];
+}
+
+/** 'HH:MM' one hour later (never past 23:59). */
+export function hourAfter(time: string): string {
+  const [h, m] = time.split(':').map(Number);
+  return h >= 23 ? '23:59' : `${String(h + 1).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }
 
 export function pastPacks(packs: readonly Pack[], today: DateKey): Pack[] {

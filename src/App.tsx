@@ -85,6 +85,17 @@ export function App({ store = idbStore, packs = allPacks, now = () => new Date()
   const [saved, setSaved] = useState<Saved | null>(null);
   const [preview] = useState(previewDay);
   const [today, setToday] = useState(() => preview ?? dateKeyOf(now()));
+  // The time of day, so that an hour after a test starts the app moves on to the next test (Pack.time).
+  const hhmm = () => { const d = now(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  const [clock, setClock] = useState(hhmm);
+  useEffect(() => {
+    if (preview) return undefined;
+    const tick = () => setClock(hhmm());
+    const timer = window.setInterval(tick, 60_000);
+    document.addEventListener('visibilitychange', tick);
+    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', tick); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preview]);
   const [view, setView] = useState<View>({ name: 'tab', tab: 'home' });
   const savedRef = useRef<Saved | null>(null);
   const nextKey = useRef(1);
@@ -144,7 +155,7 @@ export function App({ store = idbStore, packs = allPacks, now = () => new Date()
     void store.save(next);
   }, [store]);
 
-  const pack = useMemo(() => pickPack(packs, today), [packs, today]);
+  const pack = useMemo(() => pickPack(packs, today, preview ? undefined : clock), [packs, today, preview, clock]);
   // The microphone and the reading voice follow the pack's language (Spanish for the Spanish pack).
   setAnswerLanguage(pack?.language);
 

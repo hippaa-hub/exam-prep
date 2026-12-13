@@ -96,6 +96,24 @@ function Prompt({ text, kicker }: { text: string; kicker?: string }) {
   );
 }
 
+/** A listening question: play the Spanish, as often as needed, normal or slower. The words appear only after answering. */
+function ListenBox({ text, locked }: { text: string; locked: boolean }) {
+  const [plays, setPlays] = useState(0);
+  useEffect(() => stopSpeaking, []);
+  const play = (rate: number) => { setPlays((n) => n + 1); speak(text, rate); };
+  return (
+    <div className="listen-box">
+      <div className="kicker">Listen 🎧</div>
+      <div className="listen-buttons">
+        <button type="button" className="btn primary" onClick={() => play(0.85)}>{plays ? '🔊 Listen again' : '🔊 Listen'}</button>
+        <button type="button" className="btn" onClick={() => play(0.6)}>🐢 Slower</button>
+      </div>
+      {!locked && <p className="muted small">Listen first, then answer. You can listen as many times as you like. The words appear after you answer.</p>}
+      {locked && <blockquote className="listen-text"><strong>What you heard: </strong>{text}</blockquote>}
+    </div>
+  );
+}
+
 const SET_KICKER: Record<string, string> = {
   system: 'Which system?',
   responsibility: 'Which responsibility?',
@@ -128,6 +146,7 @@ function ChoiceView({ item, locked, onResult }: ViewProps<ChoiceItem>) {
 
   return (
     <div className="item">
+      {item.listen && <ListenBox text={item.listen} locked={locked} />}
       <Prompt text={item.prompt} kicker={item.set ? SET_KICKER[item.set] : undefined} />
       <div className="options" role="group" aria-label="Answers">
         {order.map((i) => (
@@ -162,6 +181,7 @@ function PairView({ item, locked, onResult }: ViewProps<PairItem>) {
   };
   return (
     <div className="item">
+      {item.listen && <ListenBox text={item.listen} locked={locked} />}
       <div className="kicker">This or that?</div>
       <div className="statement">{item.prompt}</div>
       <div className="pair" role="group" aria-label="Answers">

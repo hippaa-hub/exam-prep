@@ -196,6 +196,11 @@ describe('choosing the exam pack', () => {
   });
   it('falls back to the most recent past exam', () => {
     expect(pickPack([later, pack], '2027-01-01')?.id).toBe('later');
+    // A test with a start time gives way to the next test an hour after it starts.
+    const timed = { ...pack, time: '13:40' };
+    expect(pickPack([later, timed], '2026-11-18', '14:39')?.id).toBe('p');
+    expect(pickPack([later, timed], '2026-11-18', '14:40')?.id).toBe('later');
+    expect(pickPack([later, timed], '2026-11-18')?.id).toBe('p');
     expect(pastPacks([later, pack], '2026-11-19').map((p) => p.id)).toEqual(['p']);
   });
 });

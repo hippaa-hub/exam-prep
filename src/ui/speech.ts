@@ -117,7 +117,7 @@ export function pickVoiceFor<V extends VoiceLike>(voices: readonly V[], lang: st
 }
 
 /** Speaks the text in Nicky's voice, or else Samantha's or another woman's voice the phone has. */
-export function speak(text: string): void {
+export function speak(text: string, rate?: number): void {
   if (!speechAvailable()) return;
   const synth = window.speechSynthesis;
   synth.cancel();
@@ -128,7 +128,7 @@ export function speak(text: string): void {
   if (!answersInEnglish()) {
     // Spanish: a Spanish voice, a little slower, so she can copy it.
     u.lang = answerLang;
-    u.rate = 0.85;
+    u.rate = rate ?? 0.85;
     const v = pickVoiceFor(voices, answerLang);
     if (v) u.voice = v;
     synth.speak(u);

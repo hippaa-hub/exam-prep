@@ -27,6 +27,11 @@ export interface ItemBase {
   picture?: Picture;
   /** An illustration (a file in public/img, without .webp), shown once she has answered. */
   photo?: string;
+  /**
+   * A listening question: the app reads this text aloud (in the pack's language) and she answers from what
+   * she heard. The text itself is shown only after she has answered.
+   */
+  listen?: string;
 }
 
 /** The growing patterns the app can draw from numbers. */
@@ -394,6 +399,11 @@ export interface Pack {
   title: string;
   /** The exam date. */
   date: DateKey;
+  /**
+   * The time the test starts, 'HH:MM' (24 hours). On exam day, an hour after this, the app moves on to the next
+   * test. Left out, the pack stays on Home all exam day.
+   */
+  time?: string;
   /** What the exam assesses, in a few words. */
   criteria: string[];
   topics: Topic[];
